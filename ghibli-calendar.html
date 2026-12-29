@@ -99,28 +99,32 @@
 
   /* Clean editorial month layout */
   .layout {
-    display: grid; grid-template-columns: 1.55fr 1fr; gap: 0;
+    display: grid; grid-template-columns: 1.75fr 1fr; gap: 0;
   }
   @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
 
-  .cal-pane { padding: 14px 16px 15px; border-right: 1px solid var(--line); }
-  @media (max-width: 720px) { .cal-pane { border-right: none; border-bottom: 1px solid var(--line); } }
+  .cal-pane { padding: 14px 14px 15px; border-right: 1px solid var(--line); }
+  @media (max-width: 720px) { .cal-pane { padding: 12px 10px 13px; border-right: none; border-bottom: 1px solid var(--line); } }
 
   .dow {
-    display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
     margin-bottom: 7px; text-align: center;
     font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
   }
   .dow div:first-child { color: var(--sun); }
 
-  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .day {
-    min-height: 50px; padding: 5px 4px 4px;
+    min-width: 0; min-height: 62px; padding: 5px 3px 4px;
     border-radius: 11px;
     border: 1px solid rgba(66,48,34,0.07);
     background: #fffdf9;
-    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4px;
     cursor: pointer; transition: all 0.14s ease;
+  }
+  @media (max-width: 720px) {
+    .dow, .grid { gap: 3px; }
+    .day { min-height: 54px; padding: 4px 2px 3px; }
   }
   .day.empty { background: transparent; border-color: transparent; cursor: default; }
   .day:not(.empty):hover { border-color: var(--bronze-bd); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(34,25,18,0.06); }
@@ -135,11 +139,11 @@
   .day.today .tag { background: rgba(255,255,255,0.2); color: #fdfaf5; }
   .day.selected:not(.today) { outline: 2px solid var(--sage); outline-offset: 1px; }
 
-  .dnum { font-size: 12.5px; font-weight: 700; line-height: 1; }
+  .dnum { font-size: 12.5px; font-weight: 700; line-height: 1; padding-left: 1px; }
   .tag {
-    width: 100%; font-size: 8.5px; font-weight: 800; line-height: 1.15;
-    padding: 2px 4px; border-radius: 5px;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    width: 100%; font-size: 9px; font-weight: 700; line-height: 1.2;
+    padding: 2px 3px; border-radius: 5px;
+    white-space: normal; overflow-wrap: break-word; word-break: break-word;
   }
   .tag.hol { background: rgba(63,98,61,0.16); color: var(--sage); }
   .tag.ms  { background: rgba(142,86,36,0.16); color: var(--bronze); }
@@ -219,41 +223,41 @@
 
 <script>
 const EVENTS = {
-  "2026-12-29": [["ms", "Day 1", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1"]],
-  "2027-01-01": [["hol", "New Yr", "New Year's Day (Holiday)"]],
+  "2026-12-29": [["ms", "Day 1 Kickoff", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1"]],
+  "2027-01-01": [["hol", "New Year", "New Year's Day (Holiday)"]],
   "2027-01-15": [["hol", "Pongal", "Pongal (TN Public Holiday)"]],
-  "2027-01-16": [["hol", "Thiruv.", "Thiruvalluvar Day (TN Holiday)"]],
-  "2027-01-17": [["hol", "Uzhavar", "Uzhavar Thirunal (TN Holiday)"]],
-  "2027-01-18": [["ms", "GSoC", "GSoC 2027 — Mentoring Org Applications Open"]],
-  "2027-01-22": [["hol", "Poosam", "Thai Poosam (TN Holiday)"]],
-  "2027-01-26": [["hol", "Rep. Day", "Republic Day (National Holiday)"]],
-  "2027-02-02": [["ms", "Org Due", "GSoC 2027 — Org Application Deadline"]],
-  "2027-02-18": [["ms", "Orgs!", "GSoC 2027 — Accepted Orgs Published!"]],
-  "2027-02-25": [["ms", "Apt 59d", "Aptitude Pattern Schedule Complete (59/59)"]],
+  "2027-01-16": [["hol", "Thiruvalluvar Day", "Thiruvalluvar Day (TN Holiday)"]],
+  "2027-01-17": [["hol", "Uzhavar Thirunal", "Uzhavar Thirunal (TN Holiday)"]],
+  "2027-01-18": [["ms", "GSoC Apps Open", "GSoC 2027 — Mentoring Org Applications Open"]],
+  "2027-01-22": [["hol", "Thai Poosam", "Thai Poosam (TN Holiday)"]],
+  "2027-01-26": [["hol", "Republic Day", "Republic Day (National Holiday)"]],
+  "2027-02-02": [["ms", "Org Deadline", "GSoC 2027 — Org Application Deadline"]],
+  "2027-02-18": [["ms", "Orgs Published", "GSoC 2027 — Accepted Orgs Published!"]],
+  "2027-02-25": [["ms", "Aptitude 59d Done", "Aptitude Pattern Schedule Complete (59/59)"]],
   "2027-03-10": [["hol", "Ramzan", "Ramzan / Eid-ul-Fitr (Holiday)"]],
-  "2027-03-15": [["ms", "Prop Open", "GSoC 2027 — Contributor Proposal Window Opens"]],
-  "2027-03-26": [["hol", "Good Fri", "Good Friday (Holiday)"]],
-  "2027-03-30": [["ms", "Prop Due", "GSoC 2027 — Final Proposal Deadline (18:00 UTC)"]],
-  "2027-04-01": [["hol", "Bank Cl.", "Bank Annual Closing (Banks Only)"]],
+  "2027-03-15": [["ms", "Proposal Open", "GSoC 2027 — Contributor Proposal Window Opens"]],
+  "2027-03-26": [["hol", "Good Friday", "Good Friday (Holiday)"]],
+  "2027-03-30": [["ms", "Proposal Due", "GSoC 2027 — Final Proposal Deadline (18:00 UTC)"]],
+  "2027-04-01": [["hol", "Bank Closing", "Bank Annual Closing (Banks Only)"]],
   "2027-04-07": [["hol", "Ugadi", "Telugu New Year / Ugadi (TN Holiday)"]],
-  "2027-04-14": [["hol", "TN NewYr", "Tamil New Year & Ambedkar Jayanti"]],
-  "2027-04-19": [["hol", "Mahaveer", "Mahaveer Jayanthi (Holiday)"]],
-  "2027-04-29": [["ms", "Results!", "GSoC 2027 — Accepted Projects Announced!"]],
+  "2027-04-14": [["hol", "Tamil New Year", "Tamil New Year & Ambedkar Jayanti"]],
+  "2027-04-19": [["hol", "Mahaveer Jayanti", "Mahaveer Jayanti (Holiday)"]],
+  "2027-04-29": [["ms", "Results Out", "GSoC 2027 — Accepted Projects Announced!"]],
   "2027-05-01": [["hol", "May Day", "May Day / Labour Day (Holiday)"]],
   "2027-05-17": [["hol", "Bakrid", "Bakrid / Eid-ul-Zuha (Holiday)"]],
-  "2027-05-24": [["ms", "Code On!", "GSoC 2027 — Coding Officially Begins!"]],
+  "2027-05-24": [["ms", "GSoC Coding", "GSoC 2027 — Coding Officially Begins!"]],
   "2027-06-15": [["hol", "Muharram", "Muharram (Holiday)"]],
-  "2027-06-27": [["ms", "181d End", "181-Day Coding Sprint Complete!"]],
-  "2027-07-05": [["ms", "Midterm", "GSoC 2027 — Midterm Evaluations (45%)"]],
-  "2027-08-15": [["hol", "Ind. Day", "Independence Day & Milad-un-Nabi"]],
-  "2027-08-16": [["ms", "Finals", "GSoC 2027 — Final Evaluations (55%)"]],
-  "2027-08-24": [["hol", "Krishna", "Krishna Jayanthi (Holiday)"]],
-  "2027-09-04": [["hol", "Vinayak.", "Vinayakar Chathurthi (Holiday)"]],
-  "2027-10-02": [["hol", "Gandhi", "Gandhi Jayanti (National Holiday)"]],
-  "2027-10-08": [["hol", "Ayutha", "Ayutha Pooja (TN Holiday)"]],
-  "2027-10-09": [["hol", "Dasami", "Vijaya Dasami (TN Holiday)"]],
-  "2027-10-28": [["hol", "Diwali", "Deepavali / Diwali (Holiday)"]],
-  "2027-12-25": [["hol", "Xmas", "Christmas (Holiday)"]]
+  "2027-06-27": [["ms", "181d Coding Done", "181-Day Coding Sprint Complete!"]],
+  "2027-07-05": [["ms", "Midterm Eval", "GSoC 2027 — Midterm Evaluations (45%)"]],
+  "2027-08-15": [["hol", "Independence Day", "Independence Day & Milad-un-Nabi"]],
+  "2027-08-16": [["ms", "Final Eval", "GSoC 2027 — Final Evaluations (55%)"]],
+  "2027-08-24": [["hol", "Krishna Jayanti", "Krishna Jayanti (Holiday)"]],
+  "2027-09-04": [["hol", "Vinayakar Chathurthi", "Vinayakar Chathurthi (Holiday)"]],
+  "2027-10-02": [["hol", "Gandhi Jayanti", "Gandhi Jayanti (National Holiday)"]],
+  "2027-10-08": [["hol", "Ayutha Pooja", "Ayutha Pooja (TN Holiday)"]],
+  "2027-10-09": [["hol", "Vijaya Dasami", "Vijaya Dasami (TN Holiday)"]],
+  "2027-10-28": [["hol", "Deepavali", "Deepavali / Diwali (Holiday)"]],
+  "2027-12-25": [["hol", "Christmas", "Christmas (Holiday)"]]
 };
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
