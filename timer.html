@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Focus Timer</title>
 <style>
-  :root { --bg: #faf6f0; --card: #fffdf9; --ink: #2b2118; --muted: #786452; --accent: #8b6340; --line: rgba(110,90,73,0.18); }
+  :root { --bg: #faf6f0; --card: #fffdf9; --ink: #2b2118; --muted: #786452; --accent: #8b6340; --sage: #6c7a62; --line: rgba(110,90,73,0.18); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--ink); padding: 4px; }
   .shell { background: linear-gradient(160deg, var(--bg), #f3ebdf); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; box-shadow: 0 6px 20px rgba(43,33,24,0.05); }
@@ -14,9 +14,9 @@
   .track { fill: none; stroke: rgba(110,90,73,0.16); stroke-width: 6; }
   .prog { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear; }
   .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .mid { flex: 1; min-width: 170px; }
+  .mid { flex: 1; min-width: 185px; }
   .label { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 5px; }
-  select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; font-size: 12px; margin-bottom: 7px; cursor: pointer; }
+  select { width: 100%; max-width: 260px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-size: 12px; margin-bottom: 7px; cursor: pointer; }
   .presets { display: flex; flex-wrap: wrap; gap: 5px; }
   .btn { border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
   .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -24,7 +24,7 @@
   .action-row { display: flex; gap: 6px; }
   .primary { background: var(--ink); color: #faf6f0; border: none; padding: 7px 16px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
   .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 7px 12px; border-radius: 999px; font-size: 11.5px; cursor: pointer; }
-  .sessions { font-size: 10.5px; color: var(--muted); }
+  .sessions { font-size: 10.5px; color: var(--muted); text-align: right; }
   .sessions strong { color: var(--accent); }
 </style>
 </head>
@@ -35,36 +35,84 @@
     <div class="ring-text" id="disp">25:00</div>
   </div>
   <div class="mid">
-    <div class="label">Focus Session Timer</div>
-    <select id="block"><option>Deep Work Block</option><option>Coding Sprint</option><option>Study / Research</option><option>Aptitude Drill</option><option>Language Practice</option><option>Chess / Strategy</option></select>
+    <div class="label">Focus Timer · 25m Default (All Sessions)</div>
+    <select id="block" onchange="onSessionChange()">
+      <option value="gate">GATE DA 2027</option>
+      <option value="coding">Coding Lab · 18 Qs</option>
+      <option value="aptitude">Aptitude Lab · 10 Qs</option>
+      <option value="hub">Learning Hub / Phase 1</option>
+      <option value="gsoc">GSoC 2027 PRs</option>
+      <option value="radar">Tech Radar & Jobs</option>
+      <option value="mistakes">Mistake Vault Review</option>
+      <option value="finance">Finance Learning</option>
+      <option value="hindi">Hindi Learning</option>
+      <option value="kannada">Kannada Learning</option>
+      <option value="english">English Learning</option>
+      <option value="chess">Chess & FIDE</option>
+    </select>
     <div class="presets">
-      <button class="btn active" onclick="setMin(25, this)">25m</button>
-      <button class="btn" onclick="setMin(30, this)">30m</button>
-      <button class="btn" onclick="setMin(45, this)">45m</button>
-      <button class="btn" onclick="setMin(50, this)">50m</button>
-      <button class="btn" onclick="setMin(90, this)">90m</button>
+      <button class="btn active" data-m="25" onclick="setMin(25, this)">25m</button>
+      <button class="btn" data-m="30" onclick="setMin(30, this)">30m</button>
+      <button class="btn" data-m="45" onclick="setMin(45, this)">45m</button>
+      <button class="btn" data-m="50" onclick="setMin(50, this)">50m</button>
+      <button class="btn" data-m="90" onclick="setMin(90, this)">90m</button>
     </div>
   </div>
   <div class="controls">
     <div class="action-row"><button class="primary" id="toggleBtn" onclick="toggle()">Start</button><button class="ghost" onclick="resetTimer()">Reset</button></div>
-    <div class="sessions">Sessions today: <strong id="count">0</strong></div>
+    <div class="sessions">This session: <strong id="scount">0</strong> · Total today: <strong id="count">0</strong></div>
   </div>
 </div>
 <script>
-  const C = 226.2; let total = 25 * 60, left = total, running = false, timer = null, done = 0;
-  try { done = parseInt(localStorage.getItem('nb_sessions_' + new Date().toISOString().slice(0,10)) || '0', 10) || 0; } catch(e) {}
-  document.getElementById('count').textContent = done;
+  const C = 226.2;
+  let total = 25 * 60, left = total, running = false, timer = null;
+  function todayKey() { return new Date().toISOString().slice(0, 10); }
+  function loadCounts() {
+    let data = { total: 0, by: {} };
+    try { data = JSON.parse(localStorage.getItem('nb_timer_' + todayKey()) || '{"total":0,"by":{}}'); } catch(e) {}
+    return data;
+  }
+  function saveCounts(d) {
+    try { localStorage.setItem('nb_timer_' + todayKey(), JSON.stringify(d)); } catch(e) {}
+  }
+  function showCounts() {
+    const d = loadCounts(), k = document.getElementById('block').value;
+    document.getElementById('count').textContent = d.total || 0;
+    document.getElementById('scount').textContent = (d.by && d.by[k]) || 0;
+  }
   function draw() {
     document.getElementById('disp').textContent = String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0');
     document.getElementById('ring').style.strokeDashoffset = (C * (1 - left / total)).toFixed(2);
   }
-  function setMin(m, el) { clearInterval(timer); running = false; document.getElementById('toggleBtn').textContent = 'Start'; total = m * 60; left = total; document.querySelectorAll('.btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); draw(); }
+  function setMin(m, el) {
+    clearInterval(timer); running = false; document.getElementById('toggleBtn').textContent = 'Start';
+    total = m * 60; left = total;
+    document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+    draw();
+  }
+  function onSessionChange() {
+    setMin(25, document.querySelector('.btn[data-m="25"]'));
+    showCounts();
+  }
   function toggle() {
     if (running) { clearInterval(timer); running = false; document.getElementById('toggleBtn').textContent = 'Resume'; }
-    else { running = true; document.getElementById('toggleBtn').textContent = 'Pause'; timer = setInterval(() => { if (left > 0) { left--; draw(); } else { clearInterval(timer); running = false; done++; document.getElementById('count').textContent = done; try { localStorage.setItem('nb_sessions_' + new Date().toISOString().slice(0,10), String(done)); } catch(e) {} document.getElementById('toggleBtn').textContent = 'Done ✓'; } }, 1000); }
+    else {
+      running = true; document.getElementById('toggleBtn').textContent = 'Pause';
+      timer = setInterval(() => {
+        if (left > 0) { left--; draw(); }
+        else {
+          clearInterval(timer); running = false;
+          const d = loadCounts(), k = document.getElementById('block').value;
+          d.total = (d.total || 0) + 1; d.by = d.by || {}; d.by[k] = (d.by[k] || 0) + 1;
+          saveCounts(d); showCounts();
+          document.getElementById('toggleBtn').textContent = 'Done ✓';
+        }
+      }, 1000);
+    }
   }
   function resetTimer() { clearInterval(timer); running = false; left = total; document.getElementById('toggleBtn').textContent = 'Start'; draw(); }
-  draw();
+  showCounts(); draw();
 </script>
 </body>
 </html>
