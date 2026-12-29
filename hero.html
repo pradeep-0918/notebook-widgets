@@ -1,0 +1,127 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Notebook Hero</title>
+<style>
+  :root {
+    --cream: #fcf9f4; --linen: #f2e8da; --espresso: #261c14; --walnut: #5d4736;
+    --muted: #846d59; --bronze: #94683e; --gold: #c39a5b; --sage: #6c7a62;
+    --line: rgba(93, 71, 54, 0.16); --glass: rgba(255, 253, 249, 0.78);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--espresso); padding: 4px; }
+  .frame {
+    position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line);
+    background:
+      radial-gradient(700px 260px at 92% -15%, rgba(195,154,91,0.28), transparent 65%),
+      radial-gradient(500px 280px at 0% 110%, rgba(108,122,98,0.12), transparent 65%),
+      radial-gradient(600px 300px at 20% 0%, rgba(148,104,62,0.10), transparent 70%),
+      linear-gradient(135deg, var(--cream) 0%, var(--linen) 58%, #ede0ce 100%);
+    padding: 24px 28px 20px;
+    box-shadow: 0 12px 30px rgba(38,28,20,0.08), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .inner-border { position: absolute; inset: 8px; border-radius: 14px; border: 1px solid rgba(148,104,62,0.13); pointer-events: none; }
+  .grain {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(93,71,54,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(93,71,54,0.035) 1px, transparent 1px);
+    background-size: 40px 40px; mask-image: radial-gradient(ellipse at center, black 35%, transparent 90%); pointer-events: none;
+  }
+  .topbar {
+    position: relative; display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--bronze); font-weight: 700; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--line);
+  }
+  .badge { background: rgba(148,104,62,0.10); border: 1px solid rgba(148,104,62,0.22); padding: 3px 10px; border-radius: 999px; color: var(--walnut); }
+  .main { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .title-col { flex: 1; min-width: 220px; }
+  h1 { font-family: Georgia, Cambria, "Times New Roman", serif; font-weight: 500; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.025em; line-height: 1.08; }
+  h1 em { font-style: italic; color: var(--bronze); font-weight: 400; }
+  .quote { margin-top: 8px; font-family: Georgia, serif; font-style: italic; font-size: 12.5px; color: var(--walnut); max-width: 500px; }
+  .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: rgba(255,253,249,0.68); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+  .clock-panel { background: var(--glass); border: 1px solid var(--line); border-radius: 15px; padding: 12px 18px; text-align: right; min-width: 185px; }
+  .time { font-family: Georgia, serif; font-size: 28px; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .date { margin-top: 4px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; }
+  .rings { position: relative; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+  .metric { display: flex; align-items: center; gap: 11px; background: var(--glass); border: 1px solid var(--line); border-radius: 13px; padding: 9px 13px; }
+  .ring-box { position: relative; width: 46px; height: 46px; flex-shrink: 0; }
+  .ring-box svg { width: 46px; height: 46px; transform: rotate(-90deg); }
+  .r-track { fill: none; stroke: rgba(93,71,54,0.14); stroke-width: 4.5; }
+  .r-fill { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+  .r-val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; }
+  .m-title { font-size: 12px; font-weight: 600; }
+  .m-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="inner-border"></div>
+  <div class="grain"></div>
+  <div class="topbar">
+    <span id="greet">Welcome · வணக்கம்</span>
+    <span class="badge">Personal · 2027</span>
+  </div>
+  <div class="main">
+    <div class="title-col">
+      <h1>My <em>Notebook</em></h1>
+      <div class="quote" id="quote">“Small, disciplined blocks every single day quietly compound into mastery.”</div>
+      <div class="tags">
+        <span class="tag">14 Pillars</span><span class="tag">GATE DA</span><span class="tag">GSoC 2027</span><span class="tag">3 Languages</span><span class="tag">Chess</span>
+      </div>
+    </div>
+    <div class="clock-panel">
+      <div class="time" id="clock">--:--:--</div>
+      <div class="date" id="today">Asia/Kolkata (IST)</div>
+    </div>
+  </div>
+  <div class="rings">
+    <div class="metric">
+      <div class="ring-box"><svg viewBox="0 0 48 48"><circle class="r-track" cx="24" cy="24" r="19" /><circle class="r-fill" id="r-code" cx="24" cy="24" r="19" stroke="#94683e" stroke-dasharray="119.4" stroke-dashoffset="118" /></svg><div class="r-val" id="v-code">D1</div></div>
+      <div><div class="m-title">181-Day Sprint</div><div class="m-sub" id="s-code">Dec 29 → Jun 27</div></div>
+    </div>
+    <div class="metric">
+      <div class="ring-box"><svg viewBox="0 0 48 48"><circle class="r-track" cx="24" cy="24" r="19" /><circle class="r-fill" id="r-apt" cx="24" cy="24" r="19" stroke="#c39a5b" stroke-dasharray="119.4" stroke-dashoffset="117" /></svg><div class="r-val" id="v-apt">D1</div></div>
+      <div><div class="m-title">59-Day Aptitude</div><div class="m-sub" id="s-apt">Dec 29 → Feb 25</div></div>
+    </div>
+    <div class="metric">
+      <div class="ring-box"><svg viewBox="0 0 48 48"><circle class="r-track" cx="24" cy="24" r="19" /><circle class="r-fill" id="r-gsoc" cx="24" cy="24" r="19" stroke="#6c7a62" stroke-dasharray="119.4" stroke-dashoffset="30" /></svg><div class="r-val" id="v-gsoc">--d</div></div>
+      <div><div class="m-title">GSoC Org List</div><div class="m-sub">Feb 18, 2027 target</div></div>
+    </div>
+  </div>
+</div>
+<script>
+  const quotes = [
+    "“Small, disciplined blocks every single day quietly compound into mastery.”",
+    "“Consistency beats intensity — show up cleanly for today’s sprint.”",
+    "“Clear thinking builds clear systems. Keep your focus narrow and deep.”",
+    "“Every reviewed mistake turns a weak spot into permanent strength.”"
+  ];
+  document.getElementById('quote').textContent = quotes[Math.floor(Date.now() / 86400000) % quotes.length];
+  const C = 119.4;
+  function tick() {
+    const now = new Date(), t = now.getTime();
+    document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+    document.getElementById('today').textContent = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }).format(now) + ' · IST';
+    const hr = parseInt(new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(now), 10);
+    document.getElementById('greet').textContent = (hr < 12 ? 'Good Morning · வணக்கம்' : hr < 17 ? 'Good Afternoon · வணக்கம்' : 'Good Evening · வணக்கம்');
+    const start = new Date('2026-12-29T00:00:00+05:30').getTime();
+    const cDay = Math.max(1, Math.min(181, Math.floor((t - start) / 86400000) + 1));
+    document.getElementById('v-code').textContent = 'D' + cDay;
+    document.getElementById('s-code').textContent = 'Day ' + cDay + ' of 181';
+    document.getElementById('r-code').style.strokeDashoffset = (C * (1 - cDay / 181)).toFixed(1);
+    const aDay = Math.max(1, Math.min(59, Math.floor((t - start) / 86400000) + 1));
+    document.getElementById('v-apt').textContent = 'D' + aDay;
+    document.getElementById('s-apt').textContent = 'Day ' + aDay + ' of 59';
+    document.getElementById('r-apt').style.strokeDashoffset = (C * (1 - aDay / 59)).toFixed(1);
+    const gsocDate = new Date('2027-02-18T18:00:00Z').getTime();
+    const left = Math.max(0, Math.ceil((gsocDate - t) / 86400000));
+    const totalWindow = Math.max(1, Math.ceil((gsocDate - start) / 86400000));
+    document.getElementById('v-gsoc').textContent = left + 'd';
+    document.getElementById('r-gsoc').style.strokeDashoffset = (C * Math.min(1, left / totalWindow)).toFixed(1);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

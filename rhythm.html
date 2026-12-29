@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Daily Rhythm</title>
+<style>
+  :root { --bg: #fcf9f4; --card: #fffdf9; --ink: #261c14; --bronze: #94683e; --sage: #6c7a62; --line: rgba(93,71,54,0.16); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--ink); padding: 4px; }
+  .box { background: linear-gradient(155deg, var(--bg), #f1e7d9); border: 1px solid var(--line); border-radius: 15px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(38,28,20,0.05); }
+  .ttl { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze); font-weight: 700; margin-bottom: 9px; display: flex; justify-content: space-between; }
+  .items { display: flex; flex-direction: column; gap: 6px; }
+  button.chk { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; cursor: pointer; color: var(--ink); font-size: 11.5px; font-weight: 500; transition: all 0.15s ease; }
+  button.chk .dot { width: 15px; height: 15px; border-radius: 5px; border: 1.5px solid rgba(148,104,62,0.5); display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; color: transparent; flex-shrink: 0; }
+  button.chk.done { background: rgba(108,122,98,0.12); border-color: rgba(108,122,98,0.38); color: #3f4f37; text-decoration: line-through; }
+  button.chk.done .dot { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .foot { margin-top: 9px; height: 5px; background: rgba(93,71,54,0.12); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--bronze), var(--sage)); transition: width 0.3s ease; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="ttl"><span>Daily Rhythm</span><span id="score">0 / 6</span></div>
+  <div class="items" id="list"></div>
+  <div class="foot"><div class="fill" id="fill"></div></div>
+</div>
+<script>
+  const habits = ["Deep Study (90m)","Coding Sprint (18 Qs)","Aptitude Drill (10 Qs)","Build / Open Source","Language Practice (25m)","Strategy / Reading (30m)"];
+  const key = 'nb_rhythm_' + new Date().toISOString().slice(0,10);
+  let state = []; try { state = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+  if (state.length !== habits.length) state = habits.map(() => false);
+  function render() {
+    const list = document.getElementById('list'); list.innerHTML = ''; let done = 0;
+    habits.forEach((h, i) => {
+      if (state[i]) done++;
+      const b = document.createElement('button');
+      b.className = 'chk' + (state[i] ? ' done' : '');
+      b.innerHTML = '<span class="dot">✓</span><span>' + h + '</span>';
+      b.onclick = () => { state[i] = !state[i]; try { localStorage.setItem(key, JSON.stringify(state)); } catch(e) {} render(); };
+      list.appendChild(b);
+    });
+    document.getElementById('score').textContent = done + ' / ' + habits.length;
+    document.getElementById('fill').style.width = ((done / habits.length) * 100) + '%';
+  }
+  render();
+</script>
+</body>
+</html>
