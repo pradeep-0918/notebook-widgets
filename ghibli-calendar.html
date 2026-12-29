@@ -66,6 +66,18 @@
   }
   .nbtn:hover { background: var(--ink); color: #fdfaf5; border-color: var(--ink); }
 
+  .mstrip {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px;
+  }
+  .mpill {
+    padding: 3px 8px; border-radius: 7px; border: 1px solid rgba(34,25,18,0.12);
+    background: rgba(255,252,247,0.72); color: var(--muted);
+    font-size: 10px; font-weight: 700; cursor: pointer;
+  }
+  .mpill:hover { border-color: var(--bronze); color: var(--ink); }
+  .mpill.active { background: var(--ink); color: #fdfaf5; border-color: var(--ink); }
+  .mpill.has-hol::after { content: "·"; margin-left: 2px; color: var(--sage); font-weight: 900; }
+  .mpill.active.has-hol::after { color: #b7ceb0; }
   /* Live Countdown Strip */
   .countdowns {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px;
@@ -180,6 +192,7 @@
         <button class="nbtn" id="next">Next ›</button>
       </div>
     </div>
+    <div class="mstrip" id="mstrip"></div>
     <div class="countdowns" id="cdBox"></div>
   </div>
 
@@ -268,8 +281,32 @@ function getISTToday() {
   return { y, m: m - 1, d, key: `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}` };
 }
 const NOW = getISTToday();
-let viewY = NOW.y, viewM = NOW.m, selKey = NOW.key;
+// Default to Jan 2027 when in Dec 2026 so all 2027 holidays show immediately!
+let viewY = NOW.y === 2026 && NOW.m === 11 ? 2027 : NOW.y;
+let viewM = NOW.y === 2026 && NOW.m === 11 ? 0 : NOW.m;
+let selKey = NOW.y === 2026 && NOW.m === 11 ? "2027-01-15" : NOW.key;
 const pad = n => String(n).padStart(2, "0");
+
+function renderStrip() {
+  const box = document.getElementById("mstrip");
+  const decBtn = `<button class="mpill${viewY===2026&&viewM===11?" active":""}" data-y="2026" data-m="11">Dec ’26</button>`;
+  const y27 = SHORT.map((lbl, idx) => {
+    const pfx = `2027-${pad(idx+1)}`;
+    const hasHol = Object.keys(EVENTS).some(k => k.startsWith(pfx) && EVENTS[k].some(e => e[0]==="hol"));
+    return `<button class="mpill${hasHol?" has-hol":""}${viewY===2027&&viewM===idx?" active":""}" data-y="2027" data-m="${idx}">${lbl}</button>`;
+  }).join("");
+  box.innerHTML = decBtn + y27;
+  box.querySelectorAll(".mpill").forEach(b => {
+    b.onclick = () => {
+      viewY = Number(b.getAttribute("data-y"));
+      viewM = Number(b.getAttribute("data-m"));
+      const pfx = `${viewY}-${pad(viewM+1)}`;
+      const firstEv = Object.keys(EVENTS).sort().find(k => k.startsWith(pfx));
+      selKey = firstEv || `${pfx}-01`;
+      render();
+    };
+  });
+}
 
 function daysBetween(k1, k2) {
   const [y1,m1,d1] = k1.split("-").map(Number);
@@ -298,6 +335,7 @@ function renderCountdowns() {
 function render() {
   document.querySelector(".hero").style.background = SEASON_BG[viewM];
   document.getElementById("mTitle").textContent = `${MONTHS[viewM]} ${viewY}`;
+  renderStrip();
 
   const prefix = `${viewY}-${pad(viewM + 1)}`;
   const monthKeys = Object.keys(EVENTS).filter(k => k.startsWith(prefix)).sort();
