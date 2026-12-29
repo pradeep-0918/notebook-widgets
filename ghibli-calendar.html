@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ghibli Watercolor Calendar</title>
+<style>
+  :root {
+    --paper: #fcf8ef;
+    --ink: #2a2118;
+    --muted: #766350;
+    --sage: #5c7552;
+    --sage-bg: #e6efe1;
+    --bronze: #9e6b3b;
+    --bronze-bg: #f8ebd9;
+    --line: rgba(93, 71, 54, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    padding: 4px;
+  }
+  .card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 10px 28px rgba(38,28,20,0.09);
+  }
+  /* Scenic hand-painted watercolor horizon */
+  .scene {
+    position: relative;
+    height: 112px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #9ec4cf 0%, #d3e5db 48%, #f4ebd2 100%);
+    transition: background 0.8s ease;
+  }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cloud1 { animation: drift1 36s linear infinite; }
+  .cloud2 { animation: drift2 48s linear infinite; }
+  .smoke  { animation: rise 4.2s ease-in-out infinite; transform-origin: 186px 56px; }
+  .mote   { animation: floatMote 6s ease-in-out infinite alternate; }
+  @keyframes drift1 { from { transform: translateX(-80px); } to { transform: translateX(680px); } }
+  @keyframes drift2 { from { transform: translateX(620px); } to { transform: translateX(-160px); } }
+  @keyframes rise   { 0% { opacity: 0.7; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-22px) scale(1.6); } }
+  @keyframes floatMote { from { transform: translateY(0px); opacity: 0.35; } to { transform: translateY(-10px); opacity: 0.9; } }
+  .window-glow { animation: glow 3.2s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: 0.78; } to { opacity: 1; } }
+
+  .scene-overlay {
+    position: relative; z-index: 2; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .month-title {
+    font-size: 20px; font-weight: 700; color: #243026;
+    text-shadow: 0 1px 10px rgba(255,252,244,0.85);
+    letter-spacing: -0.01em;
+  }
+  .month-sub {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #4a5a44; margin-top: 2px;
+    text-shadow: 0 1px 8px rgba(255,252,244,0.9);
+  }
+  .nav { display: flex; gap: 5px; }
+  .nbtn {
+    border: 1px solid rgba(42,33,24,0.16);
+    background: rgba(252,248,239,0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .nbtn:hover { background: #fffdf8; transform: translateY(-1px); }
+
+  /* Parchment grid */
+  .cal-body {
+    padding: 12px 14px 10px;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(164,190,148,0.12), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(214,176,130,0.13), transparent 44%),
+      var(--paper);
+  }
+  .dow {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    margin-bottom: 5px; text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .day {
+    position: relative; height: 34px; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px; font-weight: 600; color: var(--ink);
+    cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
+  }
+  .day.empty { cursor: default; }
+  .day:not(.empty):hover { background: #f2eadc; border-color: var(--line); }
+  .day.sun { color: #9c5244; }
+  .day.today {
+    background: linear-gradient(135deg, #f3e4c9, #e5d2b0);
+    border-color: var(--bronze);
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(158,107,59,0.2);
+  }
+  .day.selected {
+    outline: 2px solid var(--sage);
+    background: var(--sage-bg);
+  }
+  .dots { display: flex; gap: 3px; margin-top: 1px; height: 5px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; }
+  .dot.hol { background: var(--sage); }
+  .dot.ms  { background: var(--bronze); }
+
+  /* Detail & legend bar */
+  .detail {
+    margin-top: 9px; padding: 8px 11px; border-radius: 11px;
+    background: #f5eee1; border: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px; color: var(--ink);
+    min-height: 36px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .ev-item { display: flex; align-items: center; gap: 6px; }
+  .ev-tag {
+    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 1px 6px; border-radius: 99px; white-space: nowrap;
+  }
+  .ev-tag.hol { background: var(--sage-bg); color: var(--sage); }
+  .ev-tag.ms  { background: var(--bronze-bg); color: var(--bronze); }
+  .muted { color: var(--muted); }
+  .legend {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 7px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px; color: var(--muted);
+  }
+  .leg-dots { display: flex; gap: 10px; align-items: center; }
+  .leg-dots span { display: inline-flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 600 112" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Watercolor soft clouds -->
+      <g class="cloud1" fill="#fffaf0" opacity="0.82">
+        <ellipse cx="90" cy="30" rx="34" ry="12"/>
+        <ellipse cx="114" cy="25" rx="22" ry="11"/>
+        <ellipse cx="68" cy="31" rx="20" ry="9"/>
+      </g>
+      <g class="cloud2" fill="#fffaf0" opacity="0.72">
+        <ellipse cx="380" cy="22" rx="40" ry="11"/>
+        <ellipse cx="408" cy="18" rx="24" ry="10"/>
+      </g>
+      <!-- Distant sun glow -->
+      <circle cx="490" cy="38" r="24" fill="#fff3c9" opacity="0.72"/>
+      <circle cx="490" cy="38" r="38" fill="#ffe9b0" opacity="0.24"/>
+      <!-- Far rolling hills -->
+      <path d="M0 78 Q120 44 260 72 T600 62 L600 112 L0 112 Z" fill="#8fae86" opacity="0.72"/>
+      <!-- Mid meadow hill -->
+      <path d="M0 88 Q170 52 340 82 T600 74 L600 112 L0 112 Z" fill="#6f9365" opacity="0.88"/>
+      <!-- Cozy wooden hillside cottage -->
+      <g transform="translate(150, 58)">
+        <rect x="33" y="-6" width="5" height="10" rx="1" fill="#7c634c"/>
+        <path d="M0 10 L19 -3 L40 10 Z" fill="#9a5c3c"/>
+        <rect x="5" y="10" width="30" height="17" rx="1" fill="#f3e6cf"/>
+        <rect class="window-glow" x="11" y="14" width="8" height="8" rx="1" fill="#f7c86a"/>
+        <rect x="23" y="15" width="7" height="12" rx="1" fill="#6b4a31"/>
+      </g>
+      <g class="smoke" fill="#fffaf0">
+        <circle cx="186" cy="52" r="3"/>
+        <circle cx="189" cy="46" r="4"/>
+      </g>
+      <!-- Foreground lush hill & winding path -->
+      <path d="M0 98 Q180 76 380 96 T600 90 L600 112 L0 112 Z" fill="#52724a"/>
+      <path d="M174 86 Q210 96 245 112 L272 112 Q226 95 186 85 Z" fill="#e6d3ad" opacity="0.65"/>
+      <!-- Soft round canopy trees -->
+      <circle cx="48" cy="84" r="16" fill="#4f7447"/>
+      <circle cx="64" cy="88" r="12" fill="#5f8655"/>
+      <circle cx="456" cy="79" r="15" fill="#4b6f44"/>
+      <circle cx="474" cy="84" r="11" fill="#618a57"/>
+      <!-- Tiny wildflowers -->
+      <circle cx="105" cy="98" r="2" fill="#fff7d6"/>
+      <circle cx="118" cy="102" r="1.8" fill="#f6c7b6"/>
+      <circle cx="342" cy="99" r="2" fill="#fff7d6"/>
+      <circle cx="395" cy="103" r="1.8" fill="#f6d88b"/>
+      <!-- Floating dandelion motes -->
+      <circle class="mote" cx="290" cy="44" r="2" fill="#fffdf2"/>
+      <circle class="mote" cx="530" cy="60" r="1.8" fill="#fffdf2" style="animation-delay:1.4s"/>
+      <circle class="mote" cx="120" cy="56" r="1.6" fill="#fffdf2" style="animation-delay:2.6s"/>
+    </svg>
+    <div class="scene-overlay">
+      <div>
+        <div class="month-title" id="mTitle">January 2027</div>
+        <div class="month-sub" id="mSub">Meadow Journal · IST</div>
+      </div>
+      <div class="nav">
+        <button class="nbtn" id="prev">‹</button>
+        <button class="nbtn" id="goToday">Today</button>
+        <button class="nbtn" id="next">›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-body">
+    <div class="dow">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="detail" id="detail"></div>
+    <div class="legend">
+      <div class="leg-dots">
+        <span><span class="dot hol"></span>TN / India Holiday (23)</span>
+        <span><span class="dot ms"></span>GSoC / Study Milestone (12)</span>
+      </div>
+      <span>Tap any date</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const EVENTS = {
+  "2026-12-29": [["ms", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1 Start"]],
+  "2027-01-01": [["hol", "New Year's Day (Holiday)"]],
+  "2027-01-15": [["hol", "Pongal (TN Public Holiday)"]],
+  "2027-01-16": [["hol", "Thiruvalluvar Day (TN Holiday)"]],
+  "2027-01-17": [["hol", "Uzhavar Thirunal (TN Holiday)"]],
+  "2027-01-18": [["ms", "GSoC 2027 — Mentoring Org Applications Open"]],
+  "2027-01-22": [["hol", "Thai Poosam (TN Holiday)"]],
+  "2027-01-26": [["hol", "Republic Day (National Holiday)"]],
+  "2027-02-02": [["ms", "GSoC 2027 — Org Application Deadline"]],
+  "2027-02-18": [["ms", "GSoC 2027 — Accepted Organizations Published!"]],
+  "2027-02-25": [["ms", "Aptitude Pattern Schedule Complete (59/59 Days)"]],
+  "2027-03-10": [["hol", "Ramzan / Eid-ul-Fitr (Holiday)"]],
+  "2027-03-15": [["ms", "GSoC 2027 — Contributor Proposal Window Opens"]],
+  "2027-03-26": [["hol", "Good Friday (Holiday)"]],
+  "2027-03-30": [["ms", "GSoC 2027 — Final Proposal Deadline (18:00 UTC)"]],
+  "2027-04-01": [["hol", "Bank Annual Closing (Banks Only)"]],
+  "2027-04-07": [["hol", "Telugu New Year / Ugadi (TN Holiday)"]],
+  "2027-04-14": [["hol", "Tamil New Year & Ambedkar Jayanti (Holiday)"]],
+  "2027-04-19": [["hol", "Mahaveer Jayanthi (Holiday)"]],
+  "2027-04-29": [["ms", "GSoC 2027 — Accepted Projects Announced!"]],
+  "2027-05-01": [["hol", "May Day / Labour Day (Holiday)"]],
+  "2027-05-17": [["hol", "Bakrid / Eid-ul-Zuha (Holiday)"]],
+  "2027-05-24": [["ms", "GSoC 2027 — Coding Officially Begins!"]],
+  "2027-06-15": [["hol", "Muharram (Holiday)"]],
+  "2027-06-27": [["ms", "181-Day Coding Sprint Complete (Final Mixed Review)"]],
+  "2027-07-05": [["ms", "GSoC 2027 — Midterm Evaluations (45% Stipend)"]],
+  "2027-08-15": [["hol", "Independence Day & Milad-un-Nabi (Holiday)"]],
+  "2027-08-16": [["ms", "GSoC 2027 — Final Evaluations (55% Stipend)"]],
+  "2027-08-24": [["hol", "Krishna Jayanthi (Holiday)"]],
+  "2027-09-04": [["hol", "Vinayakar Chathurthi (Holiday)"]],
+  "2027-10-02": [["hol", "Gandhi Jayanti (National Holiday)"]],
+  "2027-10-08": [["hol", "Ayutha Pooja (TN Holiday)"]],
+  "2027-10-09": [["hol", "Vijaya Dasami (TN Holiday)"]],
+  "2027-10-28": [["hol", "Deepavali / Diwali (Holiday)"]],
+  "2027-12-25": [["hol", "Christmas (Holiday)"]]
+};
+
+const SKIES = [
+  "linear-gradient(180deg, #9bbdcf 0%, #d2e3dd 50%, #f5ebd4 100%)", // Jan
+  "linear-gradient(180deg, #9bc0cf 0%, #dbe8dc 50%, #f8ebd8 100%)", // Feb
+  "linear-gradient(180deg, #b5c6dc 0%, #e7dce0 50%, #f8ead6 100%)", // Mar
+  "linear-gradient(180deg, #adc4db 0%, #f0dce0 50%, #f8ebd9 100%)", // Apr
+  "linear-gradient(180deg, #91c2d4 0%, #cfe6dc 50%, #f5ecd0 100%)", // May
+  "linear-gradient(180deg, #87b5c4 0%, #c6ddd4 50%, #eef0dc 100%)", // Jun
+  "linear-gradient(180deg, #84b0be 0%, #c0d7d0 50%, #eae9d5 100%)", // Jul
+  "linear-gradient(180deg, #8eb9c5 0%, #c9ded3 50%, #f0ebd0 100%)", // Aug
+  "linear-gradient(180deg, #99bec4 0%, #d5e1cf 50%, #f4e6c7 100%)", // Sep
+  "linear-gradient(180deg, #c2b6a4 0%, #e7d4ba 50%, #f7e4c5 100%)", // Oct
+  "linear-gradient(180deg, #c7b19e 0%, #e8ceb5 50%, #f6e1c4 100%)", // Nov
+  "linear-gradient(180deg, #8fb0c7 0%, #cbdbe0 50%, #f3e8d2 100%)"  // Dec
+];
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function istTodayKey() {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const y = parts.find(p => p.type === "year").value;
+  const m = parts.find(p => p.type === "month").value;
+  const d = parts.find(p => p.type === "day").value;
+  return { y: Number(y), m: Number(m) - 1, d: Number(d), key: `${y}-${m}-${d}` };
+}
+
+const NOW = istTodayKey();
+let viewY = NOW.y, viewM = NOW.m, selKey = NOW.key;
+
+function pad(n) { return String(n).padStart(2, "0"); }
+
+function showDetail(key) {
+  const box = document.getElementById("detail");
+  const evs = EVENTS[key];
+  if (!evs || !evs.length) {
+    // Show next upcoming event from this month
+    const next = Object.keys(EVENTS).sort().find(k => k >= key);
+    box.innerHTML = `<div class="muted"><b>${key}</b> · No holiday/milestone on this day.` +
+      (next ? ` Next: <b>${next}</b> — ${EVENTS[next][0][1]}` : "") + `</div>`;
+    return;
+  }
+  box.innerHTML = evs.map(([type, label]) =>
+    `<div class="ev-item"><span class="ev-tag ${type}">${type === "hol" ? "Holiday" : "Milestone"}</span><span><b>${key}</b> · ${label}</span></div>`
+  ).join("");
+}
+
+function render() {
+  document.getElementById("scene").style.background = SKIES[viewM];
+  document.getElementById("mTitle").textContent = `${MONTHS[viewM]} ${viewY}`;
+  const evCount = Object.keys(EVENTS).filter(k => k.startsWith(`${viewY}-${pad(viewM+1)}`)).length;
+  document.getElementById("mSub").textContent = `Watercolor Almanac · ${evCount} ${evCount === 1 ? "event" : "events"}`;
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  const firstDow = new Date(viewY, viewM, 1).getDay();
+  const days = new Date(viewY, viewM + 1, 0).getDate();
+
+  for (let i = 0; i < firstDow; i++) {
+    const e = document.createElement("div"); e.className = "day empty"; grid.appendChild(e);
+  }
+  for (let d = 1; d <= days; d++) {
+    const key = `${viewY}-${pad(viewM+1)}-${pad(d)}`;
+    const dow = (firstDow + d - 1) % 7;
+    const cell = document.createElement("div");
+    cell.className = "day" + (dow === 0 ? " sun" : "") + (key === NOW.key ? " today" : "") + (key === selKey ? " selected" : "");
+    const evs = EVENTS[key] || [];
+    const dots = evs.map(([t]) => `<span class="dot ${t}"></span>`).join("");
+    cell.innerHTML = `<span>${d}</span><div class="dots">${dots}</div>`;
+    cell.onclick = () => { selKey = key; render(); };
+    grid.appendChild(cell);
+  }
+  showDetail(selKey);
+}
+
+document.getElementById("prev").onclick = () => {
+  viewM--; if (viewM < 0) { viewM = 11; viewY--; }
+  selKey = `${viewY}-${pad(viewM+1)}-01`; render();
+};
+document.getElementById("next").onclick = () => {
+  viewM++; if (viewM > 11) { viewM = 0; viewY++; }
+  selKey = `${viewY}-${pad(viewM+1)}-01`; render();
+};
+document.getElementById("goToday").onclick = () => {
+  viewY = NOW.y; viewM = NOW.m; selKey = NOW.key; render();
+};
+render();
+</script>
+</body>
+</html>
