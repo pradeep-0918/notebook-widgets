@@ -3,207 +3,309 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Ghibli Watercolor Calendar</title>
+<title>Watercolor Almanac 2027</title>
 <style>
   :root {
     --paper: #fcf8ef;
-    --ink: #2a2118;
-    --muted: #766350;
-    --sage: #5c7552;
-    --sage-bg: #e6efe1;
-    --bronze: #9e6b3b;
-    --bronze-bg: #f8ebd9;
+    --paper-soft: #f5eee0;
+    --ink: #261c14;
+    --muted: #76624e;
+    --sage: #4a6b44;
+    --sage-bg: #e3eee0;
+    --sage-bd: #b7ceb1;
+    --bronze: #995f2c;
+    --bronze-bg: #f9ead6;
+    --bronze-bd: #dfc099;
+    --sun: #a24e3f;
     --line: rgba(93, 71, 54, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     background: transparent;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     color: var(--ink);
     padding: 4px;
   }
   .card {
-    border-radius: 18px;
+    position: relative;
+    border-radius: 20px;
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--paper);
-    box-shadow: 0 10px 28px rgba(38,28,20,0.09);
+    box-shadow: 0 12px 34px rgba(38,28,20,0.10);
   }
-  /* Scenic hand-painted watercolor horizon */
+  /* Subtle cold-pressed watercolor paper grain */
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Panoramic hand-painted watercolor landscape */
   .scene {
     position: relative;
-    height: 112px;
+    height: 146px;
     overflow: hidden;
-    background: linear-gradient(180deg, #9ec4cf 0%, #d3e5db 48%, #f4ebd2 100%);
     transition: background 0.8s ease;
   }
-  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .cloud1 { animation: drift1 36s linear infinite; }
-  .cloud2 { animation: drift2 48s linear infinite; }
-  .smoke  { animation: rise 4.2s ease-in-out infinite; transform-origin: 186px 56px; }
-  .mote   { animation: floatMote 6s ease-in-out infinite alternate; }
-  @keyframes drift1 { from { transform: translateX(-80px); } to { transform: translateX(680px); } }
-  @keyframes drift2 { from { transform: translateX(620px); } to { transform: translateX(-160px); } }
-  @keyframes rise   { 0% { opacity: 0.7; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-22px) scale(1.6); } }
-  @keyframes floatMote { from { transform: translateY(0px); opacity: 0.35; } to { transform: translateY(-10px); opacity: 0.9; } }
-  .window-glow { animation: glow 3.2s ease-in-out infinite alternate; }
-  @keyframes glow { from { opacity: 0.78; } to { opacity: 1; } }
+  .scene svg.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cloudA { animation: driftA 42s linear infinite; }
+  .cloudB { animation: driftB 56s linear infinite; }
+  .birds  { animation: glide 32s linear infinite; }
+  .smoke  { animation: rise 4.6s ease-in-out infinite; transform-origin: 186px 76px; }
+  .mote   { animation: floatM 5.6s ease-in-out infinite alternate; }
+  .win    { animation: winGlow 3.2s ease-in-out infinite alternate; }
+  @keyframes driftA { from { transform: translateX(-110px); } to { transform: translateX(710px); } }
+  @keyframes driftB { from { transform: translateX(680px); } to { transform: translateX(-180px); } }
+  @keyframes glide  { from { transform: translateX(-60px); } to { transform: translateX(700px); } }
+  @keyframes rise   { 0% { opacity: 0.72; transform: translateY(0) scale(0.75); } 100% { opacity: 0; transform: translateY(-28px) scale(1.75); } }
+  @keyframes floatM { from { transform: translateY(0); opacity: 0.35; } to { transform: translateY(-12px); opacity: 0.95; } }
+  @keyframes winGlow{ from { opacity: 0.78; } to { opacity: 1; } }
 
-  .scene-overlay {
-    position: relative; z-index: 2; padding: 12px 16px;
-    display: flex; justify-content: space-between; align-items: flex-start;
+  /* Soft bottom blend into parchment */
+  .scene-fade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 2;
+    background: linear-gradient(180deg, rgba(252,248,239,0) 0%, rgba(252,248,239,0.55) 100%);
+    pointer-events: none;
+  }
+
+  .scene-hud {
+    position: relative; z-index: 3; padding: 15px 18px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
   }
   .month-title {
-    font-size: 20px; font-weight: 700; color: #243026;
-    text-shadow: 0 1px 10px rgba(255,252,244,0.85);
-    letter-spacing: -0.01em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px; font-weight: 700; color: #222e24; letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-shadow: 0 1px 14px rgba(255,252,244,0.92);
   }
-  .month-sub {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #4a5a44; margin-top: 2px;
-    text-shadow: 0 1px 8px rgba(255,252,244,0.9);
+  .month-meta {
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px;
   }
-  .nav { display: flex; gap: 5px; }
+  .season-pill {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(252,248,239,0.82); border: 1px solid rgba(38,28,20,0.12);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #3a4c38;
+  }
+  .nav { display: flex; gap: 6px; }
   .nbtn {
-    border: 1px solid rgba(42,33,24,0.16);
-    background: rgba(252,248,239,0.78);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11px; font-weight: 700;
-    padding: 4px 9px; border-radius: 999px; cursor: pointer;
-    transition: transform 0.15s, background 0.15s;
+    border: 1px solid rgba(38,28,20,0.15);
+    background: rgba(252,248,239,0.84);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: var(--ink); font-size: 12px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(38,28,20,0.06);
+    transition: all 0.16s ease;
   }
-  .nbtn:hover { background: #fffdf8; transform: translateY(-1px); }
+  .nbtn:hover { background: #fffdf8; transform: translateY(-1px); border-color: var(--bronze); }
 
-  /* Parchment grid */
+  /* Parchment Almanac Grid */
   .cal-body {
-    padding: 12px 14px 10px;
+    padding: 13px 16px 14px;
     background:
-      radial-gradient(circle at 12% 8%, rgba(164,190,148,0.12), transparent 40%),
-      radial-gradient(circle at 88% 92%, rgba(214,176,130,0.13), transparent 44%),
+      radial-gradient(circle at 8% 10%, rgba(164,190,148,0.13), transparent 38%),
+      radial-gradient(circle at 92% 90%, rgba(214,176,130,0.14), transparent 44%),
       var(--paper);
   }
   .dow {
-    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
-    margin-bottom: 5px; text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+    margin-bottom: 6px; text-align: center;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase;
     color: var(--muted);
   }
-  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .day {
-    position: relative; height: 34px; border-radius: 10px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11.5px; font-weight: 600; color: var(--ink);
-    cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
-  }
-  .day.empty { cursor: default; }
-  .day:not(.empty):hover { background: #f2eadc; border-color: var(--line); }
-  .day.sun { color: #9c5244; }
-  .day.today {
-    background: linear-gradient(135deg, #f3e4c9, #e5d2b0);
-    border-color: var(--bronze);
-    font-weight: 800;
-    box-shadow: 0 2px 8px rgba(158,107,59,0.2);
-  }
-  .day.selected {
-    outline: 2px solid var(--sage);
-    background: var(--sage-bg);
-  }
-  .dots { display: flex; gap: 3px; margin-top: 1px; height: 5px; }
-  .dot { width: 5px; height: 5px; border-radius: 50%; }
-  .dot.hol { background: var(--sage); }
-  .dot.ms  { background: var(--bronze); }
+  .dow div:first-child { color: var(--sun); }
 
-  /* Detail & legend bar */
-  .detail {
-    margin-top: 9px; padding: 8px 11px; border-radius: 11px;
-    background: #f5eee1; border: 1px solid var(--line);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11px; color: var(--ink);
-    min-height: 36px; display: flex; flex-direction: column; gap: 3px;
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .day {
+    position: relative;
+    min-height: 48px;
+    padding: 4px 3px 3px;
+    border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    gap: 2px;
+    cursor: pointer;
+    border: 1px solid rgba(93,71,54,0.07);
+    background: rgba(255,252,246,0.62);
+    transition: all 0.15s ease;
   }
-  .ev-item { display: flex; align-items: center; gap: 6px; }
-  .ev-tag {
-    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 1px 6px; border-radius: 99px; white-space: nowrap;
+  .day.empty { background: transparent; border-color: transparent; cursor: default; }
+  .day:not(.empty):hover { transform: translateY(-1px); background: #fffaf0; border-color: rgba(93,71,54,0.22); box-shadow: 0 3px 10px rgba(38,28,20,0.06); }
+  .day.sun .dnum { color: var(--sun); }
+  .day.hol { background: var(--sage-bg); border-color: var(--sage-bd); }
+  .day.ms  { background: var(--bronze-bg); border-color: var(--bronze-bd); }
+  .day.both { background: linear-gradient(135deg, var(--sage-bg) 50%, var(--bronze-bg) 50%); border-color: var(--bronze-bd); }
+  .day.today {
+    border: 2px solid var(--bronze);
+    background: linear-gradient(145deg, #faedd7, #eed8b8);
+    box-shadow: 0 4px 12px rgba(153,95,44,0.22);
   }
-  .ev-tag.hol { background: var(--sage-bg); color: var(--sage); }
-  .ev-tag.ms  { background: var(--bronze-bg); color: var(--bronze); }
-  .muted { color: var(--muted); }
-  .legend {
+  .day.selected { outline: 2px solid var(--sage); outline-offset: 1px; }
+
+  .dnum { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .badge {
+    font-size: 8.5px; font-weight: 800; line-height: 1.1;
+    padding: 2px 4px; border-radius: 5px;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+  .badge.hol { background: rgba(74,107,68,0.16); color: var(--sage); }
+  .badge.ms  { background: rgba(153,95,44,0.16); color: var(--bronze); }
+  .today-tag {
+    font-size: 7.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  /* Month Events Showcase */
+  .events-panel {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+  }
+  .panel-head {
     display: flex; justify-content: space-between; align-items: center;
-    margin-top: 7px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 10px; color: var(--muted);
+    margin-bottom: 8px;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
   }
-  .leg-dots { display: flex; gap: 10px; align-items: center; }
-  .leg-dots span { display: inline-flex; align-items: center; gap: 4px; }
+  .ev-list { display: flex; flex-direction: column; gap: 6px; }
+  .ev-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 9px; border-radius: 10px;
+    background: #fffdf8; border: 1px solid rgba(93,71,54,0.10);
+    font-size: 11.5px; cursor: pointer; transition: all 0.14s;
+  }
+  .ev-row:hover { border-color: var(--bronze); transform: translateX(2px); }
+  .ev-row.active { border-color: var(--sage); background: #f2f7ef; }
+  .ev-date {
+    font-weight: 800; font-size: 10.5px; min-width: 46px; text-align: center;
+    padding: 3px 6px; border-radius: 7px; white-space: nowrap;
+  }
+  .ev-date.hol { background: var(--sage-bg); color: var(--sage); }
+  .ev-date.ms  { background: var(--bronze-bg); color: var(--bronze); }
+  .ev-label { font-weight: 600; color: var(--ink); flex: 1; line-height: 1.25; }
+  .ev-kind {
+    font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .empty-note { font-size: 11.5px; color: var(--muted); padding: 2px 0; }
+  .legend {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    margin-top: 9px; font-size: 10px; color: var(--muted); font-weight: 600;
+  }
+  .leg-dots { display: flex; gap: 12px; align-items: center; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+  .swatch.hol { background: var(--sage-bg); border: 1px solid var(--sage); }
+  .swatch.ms  { background: var(--bronze-bg); border: 1px solid var(--bronze); }
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="grain"></div>
   <div class="scene" id="scene">
-    <svg viewBox="0 0 600 112" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <!-- Watercolor soft clouds -->
-      <g class="cloud1" fill="#fffaf0" opacity="0.82">
-        <ellipse cx="90" cy="30" rx="34" ry="12"/>
-        <ellipse cx="114" cy="25" rx="22" ry="11"/>
-        <ellipse cx="68" cy="31" rx="20" ry="9"/>
+    <svg class="art" viewBox="0 0 640 146" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Warm sun & watercolor halo -->
+      <circle id="sunHalo" cx="516" cy="48" r="56" fill="#ffeec0" opacity="0.24"/>
+      <circle id="sunMid" cx="516" cy="48" r="34" fill="#fff2c8" opacity="0.45"/>
+      <circle cx="516" cy="48" r="21" fill="#fff9e2" opacity="0.88"/>
+
+      <!-- Drifting billowing clouds -->
+      <g class="cloudA" fill="#fffaf1" opacity="0.86">
+        <ellipse cx="98" cy="36" rx="44" ry="14"/>
+        <ellipse cx="128" cy="29" rx="28" ry="13"/>
+        <ellipse cx="70" cy="39" rx="24" ry="11"/>
+        <ellipse cx="146" cy="39" rx="20" ry="8"/>
       </g>
-      <g class="cloud2" fill="#fffaf0" opacity="0.72">
-        <ellipse cx="380" cy="22" rx="40" ry="11"/>
-        <ellipse cx="408" cy="18" rx="24" ry="10"/>
+      <g class="cloudB" fill="#fffaf1" opacity="0.72">
+        <ellipse cx="386" cy="26" rx="48" ry="12"/>
+        <ellipse cx="420" cy="20" rx="27" ry="11"/>
+        <ellipse cx="356" cy="29" rx="22" ry="8"/>
       </g>
-      <!-- Distant sun glow -->
-      <circle cx="490" cy="38" r="24" fill="#fff3c9" opacity="0.72"/>
-      <circle cx="490" cy="38" r="38" fill="#ffe9b0" opacity="0.24"/>
-      <!-- Far rolling hills -->
-      <path d="M0 78 Q120 44 260 72 T600 62 L600 112 L0 112 Z" fill="#8fae86" opacity="0.72"/>
-      <!-- Mid meadow hill -->
-      <path d="M0 88 Q170 52 340 82 T600 74 L600 112 L0 112 Z" fill="#6f9365" opacity="0.88"/>
+
+      <!-- Tiny distant birds -->
+      <g class="birds" fill="none" stroke="#4f6054" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
+        <path d="M120 46 Q124 41 128 46 Q132 41 136 46"/>
+        <path d="M142 54 Q145 50 148 54 Q151 50 154 54"/>
+      </g>
+
+      <!-- Distant misty mountain range -->
+      <path id="mFar" d="M0 98 Q95 54 195 82 T410 74 T640 86 L640 146 L0 146 Z" fill="#90a8a3" opacity="0.52"/>
+
+      <!-- Rolling mid hills -->
+      <path id="hBack" d="M0 106 Q135 64 285 96 T640 84 L640 146 L0 146 Z" fill="#89a87e" opacity="0.82"/>
+      <path id="hMid"  d="M0 118 Q185 78 365 108 T640 96 L640 146 L0 146 Z" fill="#6b8f5f" opacity="0.92"/>
+
+      <!-- Winding sunlit stone path -->
+      <path d="M174 109 Q214 124 258 146 L296 146 Q236 122 188 107 Z" fill="#ebd9b4" opacity="0.72"/>
+
       <!-- Cozy wooden hillside cottage -->
-      <g transform="translate(150, 58)">
-        <rect x="33" y="-6" width="5" height="10" rx="1" fill="#7c634c"/>
-        <path d="M0 10 L19 -3 L40 10 Z" fill="#9a5c3c"/>
-        <rect x="5" y="10" width="30" height="17" rx="1" fill="#f3e6cf"/>
-        <rect class="window-glow" x="11" y="14" width="8" height="8" rx="1" fill="#f7c86a"/>
-        <rect x="23" y="15" width="7" height="12" rx="1" fill="#6b4a31"/>
+      <g transform="translate(148, 76)">
+        <rect x="36" y="-8" width="6" height="12" rx="1" fill="#7c5f48"/>
+        <path d="M-2 12 L22 -4 L46 12 Z" fill="#9c5538"/>
+        <path d="M-2 12 L22 -4 L22 12 Z" fill="#ad6546" opacity="0.5"/>
+        <rect x="4" y="12" width="36" height="21" rx="1.5" fill="#f5e9d3"/>
+        <rect class="win" x="11" y="17" width="9" height="9" rx="1" fill="#f8cb66"/>
+        <line x1="15.5" y1="17" x2="15.5" y2="26" stroke="#99642c" stroke-width="0.9"/>
+        <line x1="11" y1="21.5" x2="20" y2="21.5" stroke="#99642c" stroke-width="0.9"/>
+        <rect x="26" y="18" width="8" height="15" rx="1" fill="#69462d"/>
       </g>
       <g class="smoke" fill="#fffaf0">
-        <circle cx="186" cy="52" r="3"/>
-        <circle cx="189" cy="46" r="4"/>
+        <circle cx="187" cy="68" r="3.4"/>
+        <circle cx="192" cy="61" r="4.5"/>
+        <circle cx="197" cy="54" r="3"/>
       </g>
-      <!-- Foreground lush hill & winding path -->
-      <path d="M0 98 Q180 76 380 96 T600 90 L600 112 L0 112 Z" fill="#52724a"/>
-      <path d="M174 86 Q210 96 245 112 L272 112 Q226 95 186 85 Z" fill="#e6d3ad" opacity="0.65"/>
-      <!-- Soft round canopy trees -->
-      <circle cx="48" cy="84" r="16" fill="#4f7447"/>
-      <circle cx="64" cy="88" r="12" fill="#5f8655"/>
-      <circle cx="456" cy="79" r="15" fill="#4b6f44"/>
-      <circle cx="474" cy="84" r="11" fill="#618a57"/>
-      <!-- Tiny wildflowers -->
-      <circle cx="105" cy="98" r="2" fill="#fff7d6"/>
-      <circle cx="118" cy="102" r="1.8" fill="#f6c7b6"/>
-      <circle cx="342" cy="99" r="2" fill="#fff7d6"/>
-      <circle cx="395" cy="103" r="1.8" fill="#f6d88b"/>
-      <!-- Floating dandelion motes -->
-      <circle class="mote" cx="290" cy="44" r="2" fill="#fffdf2"/>
-      <circle class="mote" cx="530" cy="60" r="1.8" fill="#fffdf2" style="animation-delay:1.4s"/>
-      <circle class="mote" cx="120" cy="56" r="1.6" fill="#fffdf2" style="animation-delay:2.6s"/>
+
+      <!-- Tiny wooden fence posts -->
+      <g fill="#7d6046" opacity="0.72">
+        <rect x="122" y="103" width="2.5" height="9"/><rect x="130" y="102" width="2.5" height="9"/><rect x="138" y="101" width="2.5" height="9"/>
+        <rect x="120" y="105" width="22" height="1.6"/>
+      </g>
+
+      <!-- Foreground lush meadow -->
+      <path id="hFront" d="M0 128 Q200 100 410 126 T640 116 L640 146 L0 146 Z" fill="#4f7046"/>
+
+      <!-- Soft layered oak & cypress trees -->
+      <g>
+        <rect x="43" y="104" width="5" height="18" fill="#5e4632"/>
+        <circle cx="46" cy="96" r="19" fill="#486d41"/>
+        <circle cx="62" cy="102" r="13" fill="#5b8451"/>
+        <circle cx="34" cy="102" r="11" fill="#557d4b"/>
+      </g>
+      <g>
+        <ellipse cx="478" cy="98" rx="8" ry="22" fill="#3f6239"/>
+        <ellipse cx="496" cy="103" rx="15" ry="14" fill="#577f4d"/>
+        <ellipse cx="514" cy="109" rx="11" ry="10" fill="#638e57"/>
+      </g>
+
+      <!-- Delicate wildflowers -->
+      <g>
+        <circle cx="96" cy="127" r="2.3" fill="#fff7d4"/><circle cx="109" cy="133" r="1.9" fill="#f5c6b2"/>
+        <circle cx="332" cy="126" r="2.2" fill="#fff7d4"/><circle cx="352" cy="134" r="1.8" fill="#f8d886"/>
+        <circle cx="408" cy="131" r="2.1" fill="#f6c7cf"/><circle cx="566" cy="128" r="2.3" fill="#fff7d4"/>
+      </g>
+
+      <!-- Glowing pollen / firefly motes -->
+      <circle class="mote" cx="276" cy="60" r="2.3" fill="#fffdf0"/>
+      <circle class="mote" cx="390" cy="76" r="1.9" fill="#fffdf0" style="animation-delay:1.2s"/>
+      <circle class="mote" cx="552" cy="84" r="2.1" fill="#fffdf0" style="animation-delay:2.1s"/>
+      <circle class="mote" cx="118" cy="72" r="1.8" fill="#fffdf0" style="animation-delay:3.0s"/>
     </svg>
-    <div class="scene-overlay">
+    <div class="scene-fade"></div>
+
+    <div class="scene-hud">
       <div>
         <div class="month-title" id="mTitle">January 2027</div>
-        <div class="month-sub" id="mSub">Meadow Journal · IST</div>
+        <div class="month-meta">
+          <span class="season-pill" id="seasonPill">Winter Mist · IST</span>
+          <span class="season-pill" id="evSummary">6 events</span>
+        </div>
       </div>
       <div class="nav">
-        <button class="nbtn" id="prev">‹</button>
+        <button class="nbtn" id="prev" title="Previous month">‹ Prev</button>
         <button class="nbtn" id="goToday">Today</button>
-        <button class="nbtn" id="next">›</button>
+        <button class="nbtn" id="next" title="Next month">Next ›</button>
       </div>
     </div>
   </div>
@@ -213,74 +315,84 @@
       <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="detail" id="detail"></div>
+
+    <div class="events-panel">
+      <div class="panel-head">
+        <span id="panelTitle">This Month’s Holidays &amp; Milestones</span>
+        <span id="selTag"></span>
+      </div>
+      <div class="ev-list" id="evList"></div>
+    </div>
+
     <div class="legend">
       <div class="leg-dots">
-        <span><span class="dot hol"></span>TN / India Holiday (23)</span>
-        <span><span class="dot ms"></span>GSoC / Study Milestone (12)</span>
+        <span><span class="swatch hol"></span>TN / India Holiday (23)</span>
+        <span><span class="swatch ms"></span>GSoC / Study Milestone (12)</span>
       </div>
-      <span>Tap any date</span>
+      <span>Ghibli Watercolor Almanac · 2027</span>
     </div>
   </div>
 </div>
 
 <script>
+// Format: [type, shortBadge, fullLabel]
 const EVENTS = {
-  "2026-12-29": [["ms", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1 Start"]],
-  "2027-01-01": [["hol", "New Year's Day (Holiday)"]],
-  "2027-01-15": [["hol", "Pongal (TN Public Holiday)"]],
-  "2027-01-16": [["hol", "Thiruvalluvar Day (TN Holiday)"]],
-  "2027-01-17": [["hol", "Uzhavar Thirunal (TN Holiday)"]],
-  "2027-01-18": [["ms", "GSoC 2027 — Mentoring Org Applications Open"]],
-  "2027-01-22": [["hol", "Thai Poosam (TN Holiday)"]],
-  "2027-01-26": [["hol", "Republic Day (National Holiday)"]],
-  "2027-02-02": [["ms", "GSoC 2027 — Org Application Deadline"]],
-  "2027-02-18": [["ms", "GSoC 2027 — Accepted Organizations Published!"]],
-  "2027-02-25": [["ms", "Aptitude Pattern Schedule Complete (59/59 Days)"]],
-  "2027-03-10": [["hol", "Ramzan / Eid-ul-Fitr (Holiday)"]],
-  "2027-03-15": [["ms", "GSoC 2027 — Contributor Proposal Window Opens"]],
-  "2027-03-26": [["hol", "Good Friday (Holiday)"]],
-  "2027-03-30": [["ms", "GSoC 2027 — Final Proposal Deadline (18:00 UTC)"]],
-  "2027-04-01": [["hol", "Bank Annual Closing (Banks Only)"]],
-  "2027-04-07": [["hol", "Telugu New Year / Ugadi (TN Holiday)"]],
-  "2027-04-14": [["hol", "Tamil New Year & Ambedkar Jayanti (Holiday)"]],
-  "2027-04-19": [["hol", "Mahaveer Jayanthi (Holiday)"]],
-  "2027-04-29": [["ms", "GSoC 2027 — Accepted Projects Announced!"]],
-  "2027-05-01": [["hol", "May Day / Labour Day (Holiday)"]],
-  "2027-05-17": [["hol", "Bakrid / Eid-ul-Zuha (Holiday)"]],
-  "2027-05-24": [["ms", "GSoC 2027 — Coding Officially Begins!"]],
-  "2027-06-15": [["hol", "Muharram (Holiday)"]],
-  "2027-06-27": [["ms", "181-Day Coding Sprint Complete (Final Mixed Review)"]],
-  "2027-07-05": [["ms", "GSoC 2027 — Midterm Evaluations (45% Stipend)"]],
-  "2027-08-15": [["hol", "Independence Day & Milad-un-Nabi (Holiday)"]],
-  "2027-08-16": [["ms", "GSoC 2027 — Final Evaluations (55% Stipend)"]],
-  "2027-08-24": [["hol", "Krishna Jayanthi (Holiday)"]],
-  "2027-09-04": [["hol", "Vinayakar Chathurthi (Holiday)"]],
-  "2027-10-02": [["hol", "Gandhi Jayanti (National Holiday)"]],
-  "2027-10-08": [["hol", "Ayutha Pooja (TN Holiday)"]],
-  "2027-10-09": [["hol", "Vijaya Dasami (TN Holiday)"]],
-  "2027-10-28": [["hol", "Deepavali / Diwali (Holiday)"]],
-  "2027-12-25": [["hol", "Christmas (Holiday)"]]
+  "2026-12-29": [["ms", "Day 1", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1 Start"]],
+  "2027-01-01": [["hol", "New Yr", "New Year's Day (Holiday)"]],
+  "2027-01-15": [["hol", "Pongal", "Pongal (TN Public Holiday)"]],
+  "2027-01-16": [["hol", "Thiruv.", "Thiruvalluvar Day (TN Holiday)"]],
+  "2027-01-17": [["hol", "Uzhavar", "Uzhavar Thirunal (TN Holiday)"]],
+  "2027-01-18": [["ms", "GSoC", "GSoC 2027 — Mentoring Org Applications Open"]],
+  "2027-01-22": [["hol", "Poosam", "Thai Poosam (TN Holiday)"]],
+  "2027-01-26": [["hol", "Rep. Day", "Republic Day (National Holiday)"]],
+  "2027-02-02": [["ms", "Org Due", "GSoC 2027 — Org Application Deadline"]],
+  "2027-02-18": [["ms", "Orgs!", "GSoC 2027 — Accepted Organizations Published!"]],
+  "2027-02-25": [["ms", "Apt 59d", "Aptitude Pattern Schedule Complete (59/59 Days)"]],
+  "2027-03-10": [["hol", "Ramzan", "Ramzan / Eid-ul-Fitr (Holiday)"]],
+  "2027-03-15": [["ms", "Prop Open", "GSoC 2027 — Contributor Proposal Window Opens"]],
+  "2027-03-26": [["hol", "Good Fri", "Good Friday (Holiday)"]],
+  "2027-03-30": [["ms", "Prop Due", "GSoC 2027 — Final Proposal Deadline (18:00 UTC)"]],
+  "2027-04-01": [["hol", "Bank Cl.", "Bank Annual Closing (Banks Only)"]],
+  "2027-04-07": [["hol", "Ugadi", "Telugu New Year / Ugadi (TN Holiday)"]],
+  "2027-04-14": [["hol", "TN NewYr", "Tamil New Year & Ambedkar Jayanti (Holiday)"]],
+  "2027-04-19": [["hol", "Mahaveer", "Mahaveer Jayanthi (Holiday)"]],
+  "2027-04-29": [["ms", "Results!", "GSoC 2027 — Accepted Projects Announced!"]],
+  "2027-05-01": [["hol", "May Day", "May Day / Labour Day (Holiday)"]],
+  "2027-05-17": [["hol", "Bakrid", "Bakrid / Eid-ul-Zuha (Holiday)"]],
+  "2027-05-24": [["ms", "GSoC Code", "GSoC 2027 — Coding Officially Begins!"]],
+  "2027-06-15": [["hol", "Muharram", "Muharram (Holiday)"]],
+  "2027-06-27": [["ms", "181d End", "181-Day Coding Sprint Complete (Final Review)"]],
+  "2027-07-05": [["ms", "Midterm", "GSoC 2027 — Midterm Evaluations (45% Stipend)"]],
+  "2027-08-15": [["hol", "Ind. Day", "Independence Day & Milad-un-Nabi (Holiday)"]],
+  "2027-08-16": [["ms", "Finals", "GSoC 2027 — Final Evaluations (55% Stipend)"]],
+  "2027-08-24": [["hol", "Krishna", "Krishna Jayanthi (Holiday)"]],
+  "2027-09-04": [["hol", "Vinayak.", "Vinayakar Chathurthi (Holiday)"]],
+  "2027-10-02": [["hol", "Gandhi J.", "Gandhi Jayanti (National Holiday)"]],
+  "2027-10-08": [["hol", "Ayutha", "Ayutha Pooja (TN Holiday)"]],
+  "2027-10-09": [["hol", "Dasami", "Vijaya Dasami (TN Holiday)"]],
+  "2027-10-28": [["hol", "Diwali", "Deepavali / Diwali (Holiday)"]],
+  "2027-12-25": [["hol", "Christmas", "Christmas (Holiday)"]]
 };
 
-const SKIES = [
-  "linear-gradient(180deg, #9bbdcf 0%, #d2e3dd 50%, #f5ebd4 100%)", // Jan
-  "linear-gradient(180deg, #9bc0cf 0%, #dbe8dc 50%, #f8ebd8 100%)", // Feb
-  "linear-gradient(180deg, #b5c6dc 0%, #e7dce0 50%, #f8ead6 100%)", // Mar
-  "linear-gradient(180deg, #adc4db 0%, #f0dce0 50%, #f8ebd9 100%)", // Apr
-  "linear-gradient(180deg, #91c2d4 0%, #cfe6dc 50%, #f5ecd0 100%)", // May
-  "linear-gradient(180deg, #87b5c4 0%, #c6ddd4 50%, #eef0dc 100%)", // Jun
-  "linear-gradient(180deg, #84b0be 0%, #c0d7d0 50%, #eae9d5 100%)", // Jul
-  "linear-gradient(180deg, #8eb9c5 0%, #c9ded3 50%, #f0ebd0 100%)", // Aug
-  "linear-gradient(180deg, #99bec4 0%, #d5e1cf 50%, #f4e6c7 100%)", // Sep
-  "linear-gradient(180deg, #c2b6a4 0%, #e7d4ba 50%, #f7e4c5 100%)", // Oct
-  "linear-gradient(180deg, #c7b19e 0%, #e8ceb5 50%, #f6e1c4 100%)", // Nov
-  "linear-gradient(180deg, #8fb0c7 0%, #cbdbe0 50%, #f3e8d2 100%)"  // Dec
+const SEASONS = [
+  { name: "Winter Mist",    sky: "linear-gradient(180deg, #91b6cb 0%, #cee0db 50%, #f5ebd2 100%)", h1:"#8da883", h2:"#698b60", h3:"#4b6b43" },
+  { name: "Late Winter",    sky: "linear-gradient(180deg, #96bccb 0%, #d8e5d8 52%, #f8ebd6 100%)", h1:"#92ad82", h2:"#6e915f", h3:"#4e7044" },
+  { name: "Spring Bloom",   sky: "linear-gradient(180deg, #b2c5dc 0%, #eadde1 52%, #f9ebd6 100%)", h1:"#9cb383", h2:"#76975e", h3:"#537445" },
+  { name: "Sakura Meadow",  sky: "linear-gradient(180deg, #aec4dc 0%, #f0dce1 52%, #f9ebd8 100%)", h1:"#9bb585", h2:"#769a60", h3:"#537645" },
+  { name: "Golden Summer",  sky: "linear-gradient(180deg, #86bed1 0%, #c8e3d9 52%, #f7ecd0 100%)", h1:"#88a978", h2:"#628d56", h3:"#45693d" },
+  { name: "Monsoon Haze",   sky: "linear-gradient(180deg, #7eaebd 0%, #bfd6ce 52%, #eef0db 100%)", h1:"#7b9c75", h2:"#588055", h3:"#3e613c" },
+  { name: "Rainy Valley",   sky: "linear-gradient(180deg, #7ba7b6 0%, #bcd2cb 52%, #e9e8d3 100%)", h1:"#779873", h2:"#547b52", h3:"#3b5e3a" },
+  { name: "Emerald Breeze", sky: "linear-gradient(180deg, #87b6c4 0%, #c7dcd1 52%, #f1ebd0 100%)", h1:"#81a278", h2:"#5d8655", h3:"#41663d" },
+  { name: "Early Autumn",   sky: "linear-gradient(180deg, #98bcc2 0%, #d8e0cd 52%, #f5e5c5 100%)", h1:"#9ba676", h2:"#788b55", h3:"#556a3f" },
+  { name: "Amber Harvest",  sky: "linear-gradient(180deg, #bfa994 0%, #e6cfa9 52%, #f7e2bf 100%)", h1:"#b09866", h2:"#8e7a48", h3:"#655b39" },
+  { name: "Lantern Dusk",   sky: "linear-gradient(180deg, #c2a58e 0%, #e6c7ab 52%, #f6dfbf 100%)", h1:"#a89266", h2:"#867349", h3:"#5d5438" },
+  { name: "December Calm",  sky: "linear-gradient(180deg, #88abc2 0%, #c8d8dd 52%, #f3e7cf 100%)", h1:"#87a380", h2:"#63835d", h3:"#466541" }
 ];
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SHORT_M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-function istTodayKey() {
+function istNow() {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const y = parts.find(p => p.type === "year").value;
   const m = parts.find(p => p.type === "month").value;
@@ -288,31 +400,23 @@ function istTodayKey() {
   return { y: Number(y), m: Number(m) - 1, d: Number(d), key: `${y}-${m}-${d}` };
 }
 
-const NOW = istTodayKey();
+const NOW = istNow();
 let viewY = NOW.y, viewM = NOW.m, selKey = NOW.key;
-
-function pad(n) { return String(n).padStart(2, "0"); }
-
-function showDetail(key) {
-  const box = document.getElementById("detail");
-  const evs = EVENTS[key];
-  if (!evs || !evs.length) {
-    // Show next upcoming event from this month
-    const next = Object.keys(EVENTS).sort().find(k => k >= key);
-    box.innerHTML = `<div class="muted"><b>${key}</b> · No holiday/milestone on this day.` +
-      (next ? ` Next: <b>${next}</b> — ${EVENTS[next][0][1]}` : "") + `</div>`;
-    return;
-  }
-  box.innerHTML = evs.map(([type, label]) =>
-    `<div class="ev-item"><span class="ev-tag ${type}">${type === "hol" ? "Holiday" : "Milestone"}</span><span><b>${key}</b> · ${label}</span></div>`
-  ).join("");
-}
+const pad = n => String(n).padStart(2, "0");
 
 function render() {
-  document.getElementById("scene").style.background = SKIES[viewM];
+  const s = SEASONS[viewM];
+  document.getElementById("scene").style.background = s.sky;
+  document.getElementById("hBack").setAttribute("fill", s.h1);
+  document.getElementById("hMid").setAttribute("fill", s.h2);
+  document.getElementById("hFront").setAttribute("fill", s.h3);
+
   document.getElementById("mTitle").textContent = `${MONTHS[viewM]} ${viewY}`;
-  const evCount = Object.keys(EVENTS).filter(k => k.startsWith(`${viewY}-${pad(viewM+1)}`)).length;
-  document.getElementById("mSub").textContent = `Watercolor Almanac · ${evCount} ${evCount === 1 ? "event" : "events"}`;
+  document.getElementById("seasonPill").textContent = `${s.name} · IST`;
+
+  const prefix = `${viewY}-${pad(viewM + 1)}`;
+  const monthKeys = Object.keys(EVENTS).filter(k => k.startsWith(prefix)).sort();
+  document.getElementById("evSummary").textContent = `${monthKeys.length} ${monthKeys.length === 1 ? "event" : "events"}`;
 
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
@@ -320,29 +424,74 @@ function render() {
   const days = new Date(viewY, viewM + 1, 0).getDate();
 
   for (let i = 0; i < firstDow; i++) {
-    const e = document.createElement("div"); e.className = "day empty"; grid.appendChild(e);
+    const empty = document.createElement("div");
+    empty.className = "day empty";
+    grid.appendChild(empty);
   }
+
   for (let d = 1; d <= days; d++) {
-    const key = `${viewY}-${pad(viewM+1)}-${pad(d)}`;
+    const key = `${prefix}-${pad(d)}`;
     const dow = (firstDow + d - 1) % 7;
-    const cell = document.createElement("div");
-    cell.className = "day" + (dow === 0 ? " sun" : "") + (key === NOW.key ? " today" : "") + (key === selKey ? " selected" : "");
     const evs = EVENTS[key] || [];
-    const dots = evs.map(([t]) => `<span class="dot ${t}"></span>`).join("");
-    cell.innerHTML = `<span>${d}</span><div class="dots">${dots}</div>`;
+    const hasHol = evs.some(e => e[0] === "hol");
+    const hasMs  = evs.some(e => e[0] === "ms");
+
+    const cell = document.createElement("div");
+    cell.className = "day"
+      + (dow === 0 ? " sun" : "")
+      + (hasHol && hasMs ? " both" : hasHol ? " hol" : hasMs ? " ms" : "")
+      + (key === NOW.key ? " today" : "")
+      + (key === selKey ? " selected" : "");
+
+    let inner = `<span class="dnum">${d}</span>`;
+    if (evs.length) {
+      const [t, short] = evs[0];
+      inner += `<span class="badge ${t}">${short}</span>`;
+    } else if (key === NOW.key) {
+      inner += `<span class="today-tag">Today</span>`;
+    }
+    cell.innerHTML = inner;
+    cell.title = evs.length ? evs.map(e => e[2]).join(" · ") : key;
     cell.onclick = () => { selKey = key; render(); };
     grid.appendChild(cell);
   }
-  showDetail(selKey);
+
+  // Render full list of THIS month's holidays & milestones clearly!
+  const list = document.getElementById("evList");
+  const selTag = document.getElementById("selTag");
+  selTag.textContent = `Selected: ${selKey}`;
+
+  if (!monthKeys.length) {
+    const next = Object.keys(EVENTS).sort().find(k => k >= prefix + "-01");
+    list.innerHTML = `<div class="empty-note">Quiet meadow month — no public holiday or milestone.`
+      + (next ? ` Next up: <b>${next}</b> · ${EVENTS[next][0][2]}` : "") + `</div>`;
+    return;
+  }
+
+  list.innerHTML = monthKeys.map(k => {
+    const [, mm, dd] = k.split("-");
+    const niceDate = `${Number(dd)} ${SHORT_M[Number(mm) - 1]}`;
+    return EVENTS[k].map(([t, , full]) =>
+      `<div class="ev-row${k === selKey ? " active" : ""}" data-key="${k}">
+        <span class="ev-date ${t}">${niceDate}</span>
+        <span class="ev-label">${full}</span>
+        <span class="ev-kind">${t === "hol" ? "Holiday" : "Milestone"}</span>
+      </div>`
+    ).join("");
+  }).join("");
+
+  list.querySelectorAll(".ev-row").forEach(row => {
+    row.onclick = () => { selKey = row.getAttribute("data-key"); render(); };
+  });
 }
 
 document.getElementById("prev").onclick = () => {
   viewM--; if (viewM < 0) { viewM = 11; viewY--; }
-  selKey = `${viewY}-${pad(viewM+1)}-01`; render();
+  selKey = `${viewY}-${pad(viewM + 1)}-01`; render();
 };
 document.getElementById("next").onclick = () => {
   viewM++; if (viewM > 11) { viewM = 0; viewY++; }
-  selKey = `${viewY}-${pad(viewM+1)}-01`; render();
+  selKey = `${viewY}-${pad(viewM + 1)}-01`; render();
 };
 document.getElementById("goToday").onclick = () => {
   viewY = NOW.y; viewM = NOW.m; selKey = NOW.key; render();
