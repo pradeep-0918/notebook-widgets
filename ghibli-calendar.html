@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Watercolor Almanac 2027</title>
+<title>2027 Editorial Almanac Calendar</title>
 <style>
   :root {
-    --paper: #fcf8ef;
-    --paper-soft: #f5eee0;
-    --ink: #261c14;
-    --muted: #76624e;
-    --sage: #4a6b44;
-    --sage-bg: #e3eee0;
-    --sage-bd: #b7ceb1;
-    --bronze: #995f2c;
-    --bronze-bg: #f9ead6;
-    --bronze-bd: #dfc099;
-    --sun: #a24e3f;
-    --line: rgba(93, 71, 54, 0.14);
+    --bg: #fdfaf5;
+    --panel: #f5efe4;
+    --ink: #221912;
+    --muted: #7a6653;
+    --sage: #3f623d;
+    --sage-bg: #e4efe2;
+    --sage-bd: #b3ccb0;
+    --bronze: #8e5624;
+    --bronze-bg: #f9ebda;
+    --bronze-bd: #dfc09b;
+    --sun: #a84839;
+    --line: rgba(66, 48, 34, 0.12);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -26,318 +26,187 @@
     color: var(--ink);
     padding: 4px;
   }
-  .card {
-    position: relative;
-    border-radius: 20px;
+  .shell {
+    border-radius: 22px;
     overflow: hidden;
     border: 1px solid var(--line);
-    background: var(--paper);
-    box-shadow: 0 12px 34px rgba(38,28,20,0.10);
+    background: var(--bg);
+    box-shadow: 0 12px 36px rgba(34,25,18,0.08);
   }
-  /* Subtle cold-pressed watercolor paper grain */
-  .grain {
-    position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Panoramic hand-painted watercolor landscape */
-  .scene {
+  /* Minimalist Japanese stationery watercolor-wash top band (zero clipart) */
+  .hero {
     position: relative;
-    height: 146px;
-    overflow: hidden;
-    transition: background 0.8s ease;
+    padding: 18px 20px 15px;
+    background:
+      radial-gradient(ellipse 65% 130% at 12% 0%, rgba(169, 200, 166, 0.36), transparent 65%),
+      radial-gradient(ellipse 55% 120% at 92% 10%, rgba(227, 190, 148, 0.42), transparent 68%),
+      radial-gradient(ellipse 40% 80% at 55% 110%, rgba(196, 214, 224, 0.25), transparent 70%),
+      linear-gradient(180deg, #faf5ec 0%, #f5ede0 100%);
+    border-bottom: 1px solid var(--line);
   }
-  .scene svg.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .cloudA { animation: driftA 42s linear infinite; }
-  .cloudB { animation: driftB 56s linear infinite; }
-  .birds  { animation: glide 32s linear infinite; }
-  .smoke  { animation: rise 4.6s ease-in-out infinite; transform-origin: 186px 76px; }
-  .mote   { animation: floatM 5.6s ease-in-out infinite alternate; }
-  .win    { animation: winGlow 3.2s ease-in-out infinite alternate; }
-  @keyframes driftA { from { transform: translateX(-110px); } to { transform: translateX(710px); } }
-  @keyframes driftB { from { transform: translateX(680px); } to { transform: translateX(-180px); } }
-  @keyframes glide  { from { transform: translateX(-60px); } to { transform: translateX(700px); } }
-  @keyframes rise   { 0% { opacity: 0.72; transform: translateY(0) scale(0.75); } 100% { opacity: 0; transform: translateY(-28px) scale(1.75); } }
-  @keyframes floatM { from { transform: translateY(0); opacity: 0.35; } to { transform: translateY(-12px); opacity: 0.95; } }
-  @keyframes winGlow{ from { opacity: 0.78; } to { opacity: 1; } }
-
-  /* Soft bottom blend into parchment */
-  .scene-fade {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 2;
-    background: linear-gradient(180deg, rgba(252,248,239,0) 0%, rgba(252,248,239,0.55) 100%);
-    pointer-events: none;
+  .hero-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
   }
-
-  .scene-hud {
-    position: relative; z-index: 3; padding: 15px 18px;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  .eyebrow {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--bronze); margin-bottom: 4px;
   }
   .month-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px; font-weight: 700; color: #222e24; letter-spacing: -0.02em;
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 27px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
     line-height: 1.05;
-    text-shadow: 0 1px 14px rgba(255,252,244,0.92);
   }
-  .month-meta {
-    display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px;
-  }
-  .season-pill {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-    padding: 3px 9px; border-radius: 999px;
-    background: rgba(252,248,239,0.82); border: 1px solid rgba(38,28,20,0.12);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    color: #3a4c38;
-  }
-  .nav { display: flex; gap: 6px; }
+  .nav { display: flex; gap: 6px; align-items: center; }
   .nbtn {
-    border: 1px solid rgba(38,28,20,0.15);
-    background: rgba(252,248,239,0.84);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(34,25,18,0.14);
+    background: rgba(255,252,247,0.88);
     color: var(--ink); font-size: 12px; font-weight: 700;
-    padding: 5px 11px; border-radius: 999px; cursor: pointer;
-    box-shadow: 0 2px 8px rgba(38,28,20,0.06);
-    transition: all 0.16s ease;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .nbtn:hover { background: #fffdf8; transform: translateY(-1px); border-color: var(--bronze); }
+  .nbtn:hover { background: var(--ink); color: #fdfaf5; border-color: var(--ink); }
 
-  /* Parchment Almanac Grid */
-  .cal-body {
-    padding: 13px 16px 14px;
-    background:
-      radial-gradient(circle at 8% 10%, rgba(164,190,148,0.13), transparent 38%),
-      radial-gradient(circle at 92% 90%, rgba(214,176,130,0.14), transparent 44%),
-      var(--paper);
+  /* Live Countdown Strip */
+  .countdowns {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px;
   }
+  @media (max-width: 520px) { .countdowns { grid-template-columns: 1fr; } }
+  .cd {
+    padding: 8px 11px; border-radius: 12px;
+    background: rgba(255,252,247,0.78); border: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .cd-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .cd-name { font-size: 11.5px; font-weight: 700; color: var(--ink); margin-top: 1px; }
+  .cd-num {
+    font-family: Georgia, serif; font-size: 16px; font-weight: 700; white-space: nowrap;
+    padding: 3px 9px; border-radius: 9px;
+  }
+  .cd-num.hol { background: var(--sage-bg); color: var(--sage); }
+  .cd-num.ms  { background: var(--bronze-bg); color: var(--bronze); }
+
+  /* Clean editorial month layout */
+  .layout {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 0;
+  }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+
+  .cal-pane { padding: 14px 16px 15px; border-right: 1px solid var(--line); }
+  @media (max-width: 720px) { .cal-pane { border-right: none; border-bottom: 1px solid var(--line); } }
+
   .dow {
     display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
-    margin-bottom: 6px; text-align: center;
-    font-size: 10px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase;
-    color: var(--muted);
+    margin-bottom: 7px; text-align: center;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
   }
   .dow div:first-child { color: var(--sun); }
 
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .day {
-    position: relative;
-    min-height: 48px;
-    padding: 4px 3px 3px;
-    border-radius: 12px;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    gap: 2px;
-    cursor: pointer;
-    border: 1px solid rgba(93,71,54,0.07);
-    background: rgba(255,252,246,0.62);
-    transition: all 0.15s ease;
+    min-height: 50px; padding: 5px 4px 4px;
+    border-radius: 11px;
+    border: 1px solid rgba(66,48,34,0.07);
+    background: #fffdf9;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    cursor: pointer; transition: all 0.14s ease;
   }
   .day.empty { background: transparent; border-color: transparent; cursor: default; }
-  .day:not(.empty):hover { transform: translateY(-1px); background: #fffaf0; border-color: rgba(93,71,54,0.22); box-shadow: 0 3px 10px rgba(38,28,20,0.06); }
+  .day:not(.empty):hover { border-color: var(--bronze-bd); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(34,25,18,0.06); }
   .day.sun .dnum { color: var(--sun); }
   .day.hol { background: var(--sage-bg); border-color: var(--sage-bd); }
   .day.ms  { background: var(--bronze-bg); border-color: var(--bronze-bd); }
-  .day.both { background: linear-gradient(135deg, var(--sage-bg) 50%, var(--bronze-bg) 50%); border-color: var(--bronze-bd); }
   .day.today {
-    border: 2px solid var(--bronze);
-    background: linear-gradient(145deg, #faedd7, #eed8b8);
-    box-shadow: 0 4px 12px rgba(153,95,44,0.22);
+    background: var(--ink); border-color: var(--ink); color: #fdfaf5;
+    box-shadow: 0 5px 14px rgba(34,25,18,0.22);
   }
-  .day.selected { outline: 2px solid var(--sage); outline-offset: 1px; }
+  .day.today .dnum { color: #fdfaf5; }
+  .day.today .tag { background: rgba(255,255,255,0.2); color: #fdfaf5; }
+  .day.selected:not(.today) { outline: 2px solid var(--sage); outline-offset: 1px; }
 
-  .dnum { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.1; }
-  .badge {
-    font-size: 8.5px; font-weight: 800; line-height: 1.1;
+  .dnum { font-size: 12.5px; font-weight: 700; line-height: 1; }
+  .tag {
+    width: 100%; font-size: 8.5px; font-weight: 800; line-height: 1.15;
     padding: 2px 4px; border-radius: 5px;
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    letter-spacing: 0.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .badge.hol { background: rgba(74,107,68,0.16); color: var(--sage); }
-  .badge.ms  { background: rgba(153,95,44,0.16); color: var(--bronze); }
-  .today-tag {
-    font-size: 7.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--bronze);
-  }
+  .tag.hol { background: rgba(63,98,61,0.16); color: var(--sage); }
+  .tag.ms  { background: rgba(142,86,36,0.16); color: var(--bronze); }
+  .tag.td  { color: rgba(253,250,245,0.85); text-transform: uppercase; letter-spacing: 0.06em; font-size: 7.5px; padding: 0; }
 
-  /* Month Events Showcase */
-  .events-panel {
-    margin-top: 12px;
-    padding: 11px 13px;
-    border-radius: 14px;
-    background: var(--paper-soft);
-    border: 1px solid var(--line);
-  }
-  .panel-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 8px;
+  /* Right agenda sidebar */
+  .agenda { padding: 14px 16px; background: var(--panel); display: flex; flex-direction: column; }
+  .ag-head {
     font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--muted);
+    color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 10px;
   }
-  .ev-list { display: flex; flex-direction: column; gap: 6px; }
-  .ev-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 6px 9px; border-radius: 10px;
-    background: #fffdf8; border: 1px solid rgba(93,71,54,0.10);
-    font-size: 11.5px; cursor: pointer; transition: all 0.14s;
+  .ag-list { display: flex; flex-direction: column; gap: 7px; flex: 1; overflow-y: auto; max-height: 310px; }
+  .ev {
+    display: flex; gap: 9px; align-items: flex-start;
+    padding: 8px 10px; border-radius: 11px;
+    background: #fffdf9; border: 1px solid var(--line);
+    cursor: pointer; transition: all 0.13s;
   }
-  .ev-row:hover { border-color: var(--bronze); transform: translateX(2px); }
-  .ev-row.active { border-color: var(--sage); background: #f2f7ef; }
-  .ev-date {
-    font-weight: 800; font-size: 10.5px; min-width: 46px; text-align: center;
-    padding: 3px 6px; border-radius: 7px; white-space: nowrap;
+  .ev:hover { border-color: var(--bronze); transform: translateX(2px); }
+  .ev.active { border-color: var(--sage); background: #eff6ed; }
+  .ev-d {
+    min-width: 44px; text-align: center; padding: 4px 5px; border-radius: 8px;
+    font-size: 10.5px; font-weight: 800; line-height: 1.1;
   }
-  .ev-date.hol { background: var(--sage-bg); color: var(--sage); }
-  .ev-date.ms  { background: var(--bronze-bg); color: var(--bronze); }
-  .ev-label { font-weight: 600; color: var(--ink); flex: 1; line-height: 1.25; }
-  .ev-kind {
-    font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
-    color: var(--muted);
+  .ev-d.hol { background: var(--sage-bg); color: var(--sage); }
+  .ev-d.ms  { background: var(--bronze-bg); color: var(--bronze); }
+  .ev-t { font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .ev-k { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 2px; }
+  .quiet { font-size: 12px; color: var(--muted); line-height: 1.5; padding: 6px 2px; }
+  .leg {
+    margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line);
+    display: flex; gap: 12px; flex-wrap: wrap; font-size: 10px; font-weight: 700; color: var(--muted);
   }
-  .empty-note { font-size: 11.5px; color: var(--muted); padding: 2px 0; }
-  .legend {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-    margin-top: 9px; font-size: 10px; color: var(--muted); font-weight: 600;
-  }
-  .leg-dots { display: flex; gap: 12px; align-items: center; }
-  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
-  .swatch.hol { background: var(--sage-bg); border: 1px solid var(--sage); }
-  .swatch.ms  { background: var(--bronze-bg); border: 1px solid var(--bronze); }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+  .sw.hol { background: var(--sage-bg); border: 1px solid var(--sage); }
+  .sw.ms  { background: var(--bronze-bg); border: 1px solid var(--bronze); }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="grain"></div>
-  <div class="scene" id="scene">
-    <svg class="art" viewBox="0 0 640 146" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <!-- Warm sun & watercolor halo -->
-      <circle id="sunHalo" cx="516" cy="48" r="56" fill="#ffeec0" opacity="0.24"/>
-      <circle id="sunMid" cx="516" cy="48" r="34" fill="#fff2c8" opacity="0.45"/>
-      <circle cx="516" cy="48" r="21" fill="#fff9e2" opacity="0.88"/>
-
-      <!-- Drifting billowing clouds -->
-      <g class="cloudA" fill="#fffaf1" opacity="0.86">
-        <ellipse cx="98" cy="36" rx="44" ry="14"/>
-        <ellipse cx="128" cy="29" rx="28" ry="13"/>
-        <ellipse cx="70" cy="39" rx="24" ry="11"/>
-        <ellipse cx="146" cy="39" rx="20" ry="8"/>
-      </g>
-      <g class="cloudB" fill="#fffaf1" opacity="0.72">
-        <ellipse cx="386" cy="26" rx="48" ry="12"/>
-        <ellipse cx="420" cy="20" rx="27" ry="11"/>
-        <ellipse cx="356" cy="29" rx="22" ry="8"/>
-      </g>
-
-      <!-- Tiny distant birds -->
-      <g class="birds" fill="none" stroke="#4f6054" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
-        <path d="M120 46 Q124 41 128 46 Q132 41 136 46"/>
-        <path d="M142 54 Q145 50 148 54 Q151 50 154 54"/>
-      </g>
-
-      <!-- Distant misty mountain range -->
-      <path id="mFar" d="M0 98 Q95 54 195 82 T410 74 T640 86 L640 146 L0 146 Z" fill="#90a8a3" opacity="0.52"/>
-
-      <!-- Rolling mid hills -->
-      <path id="hBack" d="M0 106 Q135 64 285 96 T640 84 L640 146 L0 146 Z" fill="#89a87e" opacity="0.82"/>
-      <path id="hMid"  d="M0 118 Q185 78 365 108 T640 96 L640 146 L0 146 Z" fill="#6b8f5f" opacity="0.92"/>
-
-      <!-- Winding sunlit stone path -->
-      <path d="M174 109 Q214 124 258 146 L296 146 Q236 122 188 107 Z" fill="#ebd9b4" opacity="0.72"/>
-
-      <!-- Cozy wooden hillside cottage -->
-      <g transform="translate(148, 76)">
-        <rect x="36" y="-8" width="6" height="12" rx="1" fill="#7c5f48"/>
-        <path d="M-2 12 L22 -4 L46 12 Z" fill="#9c5538"/>
-        <path d="M-2 12 L22 -4 L22 12 Z" fill="#ad6546" opacity="0.5"/>
-        <rect x="4" y="12" width="36" height="21" rx="1.5" fill="#f5e9d3"/>
-        <rect class="win" x="11" y="17" width="9" height="9" rx="1" fill="#f8cb66"/>
-        <line x1="15.5" y1="17" x2="15.5" y2="26" stroke="#99642c" stroke-width="0.9"/>
-        <line x1="11" y1="21.5" x2="20" y2="21.5" stroke="#99642c" stroke-width="0.9"/>
-        <rect x="26" y="18" width="8" height="15" rx="1" fill="#69462d"/>
-      </g>
-      <g class="smoke" fill="#fffaf0">
-        <circle cx="187" cy="68" r="3.4"/>
-        <circle cx="192" cy="61" r="4.5"/>
-        <circle cx="197" cy="54" r="3"/>
-      </g>
-
-      <!-- Tiny wooden fence posts -->
-      <g fill="#7d6046" opacity="0.72">
-        <rect x="122" y="103" width="2.5" height="9"/><rect x="130" y="102" width="2.5" height="9"/><rect x="138" y="101" width="2.5" height="9"/>
-        <rect x="120" y="105" width="22" height="1.6"/>
-      </g>
-
-      <!-- Foreground lush meadow -->
-      <path id="hFront" d="M0 128 Q200 100 410 126 T640 116 L640 146 L0 146 Z" fill="#4f7046"/>
-
-      <!-- Soft layered oak & cypress trees -->
-      <g>
-        <rect x="43" y="104" width="5" height="18" fill="#5e4632"/>
-        <circle cx="46" cy="96" r="19" fill="#486d41"/>
-        <circle cx="62" cy="102" r="13" fill="#5b8451"/>
-        <circle cx="34" cy="102" r="11" fill="#557d4b"/>
-      </g>
-      <g>
-        <ellipse cx="478" cy="98" rx="8" ry="22" fill="#3f6239"/>
-        <ellipse cx="496" cy="103" rx="15" ry="14" fill="#577f4d"/>
-        <ellipse cx="514" cy="109" rx="11" ry="10" fill="#638e57"/>
-      </g>
-
-      <!-- Delicate wildflowers -->
-      <g>
-        <circle cx="96" cy="127" r="2.3" fill="#fff7d4"/><circle cx="109" cy="133" r="1.9" fill="#f5c6b2"/>
-        <circle cx="332" cy="126" r="2.2" fill="#fff7d4"/><circle cx="352" cy="134" r="1.8" fill="#f8d886"/>
-        <circle cx="408" cy="131" r="2.1" fill="#f6c7cf"/><circle cx="566" cy="128" r="2.3" fill="#fff7d4"/>
-      </g>
-
-      <!-- Glowing pollen / firefly motes -->
-      <circle class="mote" cx="276" cy="60" r="2.3" fill="#fffdf0"/>
-      <circle class="mote" cx="390" cy="76" r="1.9" fill="#fffdf0" style="animation-delay:1.2s"/>
-      <circle class="mote" cx="552" cy="84" r="2.1" fill="#fffdf0" style="animation-delay:2.1s"/>
-      <circle class="mote" cx="118" cy="72" r="1.8" fill="#fffdf0" style="animation-delay:3.0s"/>
-    </svg>
-    <div class="scene-fade"></div>
-
-    <div class="scene-hud">
+<div class="shell">
+  <div class="hero">
+    <div class="hero-top">
       <div>
-        <div class="month-title" id="mTitle">January 2027</div>
-        <div class="month-meta">
-          <span class="season-pill" id="seasonPill">Winter Mist · IST</span>
-          <span class="season-pill" id="evSummary">6 events</span>
-        </div>
+        <div class="eyebrow" id="seasonTxt">2027 Almanac · Asia / Kolkata (IST)</div>
+        <div class="month-title" id="mTitle">December 2026</div>
       </div>
       <div class="nav">
-        <button class="nbtn" id="prev" title="Previous month">‹ Prev</button>
+        <button class="nbtn" id="prev">‹ Prev</button>
         <button class="nbtn" id="goToday">Today</button>
-        <button class="nbtn" id="next" title="Next month">Next ›</button>
+        <button class="nbtn" id="next">Next ›</button>
       </div>
     </div>
+    <div class="countdowns" id="cdBox"></div>
   </div>
 
-  <div class="cal-body">
-    <div class="dow">
-      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-    </div>
-    <div class="grid" id="grid"></div>
-
-    <div class="events-panel">
-      <div class="panel-head">
-        <span id="panelTitle">This Month’s Holidays &amp; Milestones</span>
-        <span id="selTag"></span>
+  <div class="layout">
+    <div class="cal-pane">
+      <div class="dow">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
       </div>
-      <div class="ev-list" id="evList"></div>
+      <div class="grid" id="grid"></div>
     </div>
-
-    <div class="legend">
-      <div class="leg-dots">
-        <span><span class="swatch hol"></span>TN / India Holiday (23)</span>
-        <span><span class="swatch ms"></span>GSoC / Study Milestone (12)</span>
+    <div class="agenda">
+      <div class="ag-head">
+        <span>Holidays &amp; Milestones</span>
+        <span id="agCount">0 events</span>
       </div>
-      <span>Ghibli Watercolor Almanac · 2027</span>
+      <div class="ag-list" id="agList"></div>
+      <div class="leg">
+        <span><span class="sw hol"></span>TN/India Holiday (23)</span>
+        <span><span class="sw ms"></span>GSoC / Study (12)</span>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-// Format: [type, shortBadge, fullLabel]
 const EVENTS = {
-  "2026-12-29": [["ms", "Day 1", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1 Start"]],
+  "2026-12-29": [["ms", "Day 1", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1"]],
   "2027-01-01": [["hol", "New Yr", "New Year's Day (Holiday)"]],
   "2027-01-15": [["hol", "Pongal", "Pongal (TN Public Holiday)"]],
   "2027-01-16": [["hol", "Thiruv.", "Thiruvalluvar Day (TN Holiday)"]],
@@ -346,77 +215,93 @@ const EVENTS = {
   "2027-01-22": [["hol", "Poosam", "Thai Poosam (TN Holiday)"]],
   "2027-01-26": [["hol", "Rep. Day", "Republic Day (National Holiday)"]],
   "2027-02-02": [["ms", "Org Due", "GSoC 2027 — Org Application Deadline"]],
-  "2027-02-18": [["ms", "Orgs!", "GSoC 2027 — Accepted Organizations Published!"]],
-  "2027-02-25": [["ms", "Apt 59d", "Aptitude Pattern Schedule Complete (59/59 Days)"]],
+  "2027-02-18": [["ms", "Orgs!", "GSoC 2027 — Accepted Orgs Published!"]],
+  "2027-02-25": [["ms", "Apt 59d", "Aptitude Pattern Schedule Complete (59/59)"]],
   "2027-03-10": [["hol", "Ramzan", "Ramzan / Eid-ul-Fitr (Holiday)"]],
   "2027-03-15": [["ms", "Prop Open", "GSoC 2027 — Contributor Proposal Window Opens"]],
   "2027-03-26": [["hol", "Good Fri", "Good Friday (Holiday)"]],
   "2027-03-30": [["ms", "Prop Due", "GSoC 2027 — Final Proposal Deadline (18:00 UTC)"]],
   "2027-04-01": [["hol", "Bank Cl.", "Bank Annual Closing (Banks Only)"]],
   "2027-04-07": [["hol", "Ugadi", "Telugu New Year / Ugadi (TN Holiday)"]],
-  "2027-04-14": [["hol", "TN NewYr", "Tamil New Year & Ambedkar Jayanti (Holiday)"]],
+  "2027-04-14": [["hol", "TN NewYr", "Tamil New Year & Ambedkar Jayanti"]],
   "2027-04-19": [["hol", "Mahaveer", "Mahaveer Jayanthi (Holiday)"]],
   "2027-04-29": [["ms", "Results!", "GSoC 2027 — Accepted Projects Announced!"]],
   "2027-05-01": [["hol", "May Day", "May Day / Labour Day (Holiday)"]],
   "2027-05-17": [["hol", "Bakrid", "Bakrid / Eid-ul-Zuha (Holiday)"]],
-  "2027-05-24": [["ms", "GSoC Code", "GSoC 2027 — Coding Officially Begins!"]],
+  "2027-05-24": [["ms", "Code On!", "GSoC 2027 — Coding Officially Begins!"]],
   "2027-06-15": [["hol", "Muharram", "Muharram (Holiday)"]],
-  "2027-06-27": [["ms", "181d End", "181-Day Coding Sprint Complete (Final Review)"]],
-  "2027-07-05": [["ms", "Midterm", "GSoC 2027 — Midterm Evaluations (45% Stipend)"]],
-  "2027-08-15": [["hol", "Ind. Day", "Independence Day & Milad-un-Nabi (Holiday)"]],
-  "2027-08-16": [["ms", "Finals", "GSoC 2027 — Final Evaluations (55% Stipend)"]],
+  "2027-06-27": [["ms", "181d End", "181-Day Coding Sprint Complete!"]],
+  "2027-07-05": [["ms", "Midterm", "GSoC 2027 — Midterm Evaluations (45%)"]],
+  "2027-08-15": [["hol", "Ind. Day", "Independence Day & Milad-un-Nabi"]],
+  "2027-08-16": [["ms", "Finals", "GSoC 2027 — Final Evaluations (55%)"]],
   "2027-08-24": [["hol", "Krishna", "Krishna Jayanthi (Holiday)"]],
   "2027-09-04": [["hol", "Vinayak.", "Vinayakar Chathurthi (Holiday)"]],
-  "2027-10-02": [["hol", "Gandhi J.", "Gandhi Jayanti (National Holiday)"]],
+  "2027-10-02": [["hol", "Gandhi", "Gandhi Jayanti (National Holiday)"]],
   "2027-10-08": [["hol", "Ayutha", "Ayutha Pooja (TN Holiday)"]],
   "2027-10-09": [["hol", "Dasami", "Vijaya Dasami (TN Holiday)"]],
   "2027-10-28": [["hol", "Diwali", "Deepavali / Diwali (Holiday)"]],
-  "2027-12-25": [["hol", "Christmas", "Christmas (Holiday)"]]
+  "2027-12-25": [["hol", "Xmas", "Christmas (Holiday)"]]
 };
 
-const SEASONS = [
-  { name: "Winter Mist",    sky: "linear-gradient(180deg, #91b6cb 0%, #cee0db 50%, #f5ebd2 100%)", h1:"#8da883", h2:"#698b60", h3:"#4b6b43" },
-  { name: "Late Winter",    sky: "linear-gradient(180deg, #96bccb 0%, #d8e5d8 52%, #f8ebd6 100%)", h1:"#92ad82", h2:"#6e915f", h3:"#4e7044" },
-  { name: "Spring Bloom",   sky: "linear-gradient(180deg, #b2c5dc 0%, #eadde1 52%, #f9ebd6 100%)", h1:"#9cb383", h2:"#76975e", h3:"#537445" },
-  { name: "Sakura Meadow",  sky: "linear-gradient(180deg, #aec4dc 0%, #f0dce1 52%, #f9ebd8 100%)", h1:"#9bb585", h2:"#769a60", h3:"#537645" },
-  { name: "Golden Summer",  sky: "linear-gradient(180deg, #86bed1 0%, #c8e3d9 52%, #f7ecd0 100%)", h1:"#88a978", h2:"#628d56", h3:"#45693d" },
-  { name: "Monsoon Haze",   sky: "linear-gradient(180deg, #7eaebd 0%, #bfd6ce 52%, #eef0db 100%)", h1:"#7b9c75", h2:"#588055", h3:"#3e613c" },
-  { name: "Rainy Valley",   sky: "linear-gradient(180deg, #7ba7b6 0%, #bcd2cb 52%, #e9e8d3 100%)", h1:"#779873", h2:"#547b52", h3:"#3b5e3a" },
-  { name: "Emerald Breeze", sky: "linear-gradient(180deg, #87b6c4 0%, #c7dcd1 52%, #f1ebd0 100%)", h1:"#81a278", h2:"#5d8655", h3:"#41663d" },
-  { name: "Early Autumn",   sky: "linear-gradient(180deg, #98bcc2 0%, #d8e0cd 52%, #f5e5c5 100%)", h1:"#9ba676", h2:"#788b55", h3:"#556a3f" },
-  { name: "Amber Harvest",  sky: "linear-gradient(180deg, #bfa994 0%, #e6cfa9 52%, #f7e2bf 100%)", h1:"#b09866", h2:"#8e7a48", h3:"#655b39" },
-  { name: "Lantern Dusk",   sky: "linear-gradient(180deg, #c2a58e 0%, #e6c7ab 52%, #f6dfbf 100%)", h1:"#a89266", h2:"#867349", h3:"#5d5438" },
-  { name: "December Calm",  sky: "linear-gradient(180deg, #88abc2 0%, #c8d8dd 52%, #f3e7cf 100%)", h1:"#87a380", h2:"#63835d", h3:"#466541" }
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SHORT  = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const SEASON_BG = [
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(164,198,198,.38), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(226,198,162,.38), transparent 68%), #f8f3ea",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(176,204,174,.38), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(232,202,166,.40), transparent 68%), #f9f3ea",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(234,198,204,.42), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(182,208,176,.35), transparent 68%), #faf4ec",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(236,194,202,.44), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(236,210,164,.38), transparent 68%), #fbf4ec",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(168,206,170,.42), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(240,214,154,.44), transparent 68%), #faf5e8",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(154,192,188,.42), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(176,204,176,.38), transparent 68%), #f5f3ea",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(150,188,186,.42), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(170,198,174,.38), transparent 68%), #f4f2ea",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(162,200,170,.42), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(226,208,158,.38), transparent 68%), #f7f4e9",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(214,198,150,.40), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(178,202,168,.36), transparent 68%), #f9f3e8",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(232,188,136,.46), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(208,172,138,.40), transparent 68%), #faf1e4",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(224,182,140,.44), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(196,176,162,.38), transparent 68%), #f8efe4",
+  "radial-gradient(ellipse 65% 130% at 10% 0%, rgba(166,196,196,.38), transparent 65%), radial-gradient(ellipse 55% 120% at 92% 10%, rgba(226,194,154,.40), transparent 68%), #f9f3e8"
 ];
 
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const SHORT_M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-
-function istNow() {
+function getISTToday() {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
-  const y = parts.find(p => p.type === "year").value;
-  const m = parts.find(p => p.type === "month").value;
-  const d = parts.find(p => p.type === "day").value;
-  return { y: Number(y), m: Number(m) - 1, d: Number(d), key: `${y}-${m}-${d}` };
+  const y = Number(parts.find(p => p.type === "year").value);
+  const m = Number(parts.find(p => p.type === "month").value);
+  const d = Number(parts.find(p => p.type === "day").value);
+  return { y, m: m - 1, d, key: `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}` };
 }
-
-const NOW = istNow();
+const NOW = getISTToday();
 let viewY = NOW.y, viewM = NOW.m, selKey = NOW.key;
 const pad = n => String(n).padStart(2, "0");
 
-function render() {
-  const s = SEASONS[viewM];
-  document.getElementById("scene").style.background = s.sky;
-  document.getElementById("hBack").setAttribute("fill", s.h1);
-  document.getElementById("hMid").setAttribute("fill", s.h2);
-  document.getElementById("hFront").setAttribute("fill", s.h3);
+function daysBetween(k1, k2) {
+  const [y1,m1,d1] = k1.split("-").map(Number);
+  const [y2,m2,d2] = k2.split("-").map(Number);
+  return Math.round((new Date(y2,m2-1,d2) - new Date(y1,m1-1,d1)) / 86400000);
+}
 
+function renderCountdowns() {
+  const all = Object.keys(EVENTS).sort();
+  const nextHol = all.find(k => k >= NOW.key && EVENTS[k].some(e => e[0] === "hol"));
+  const nextMs  = all.find(k => k > NOW.key && EVENTS[k].some(e => e[0] === "ms"));
+  const cards = [];
+  if (nextHol) {
+    const [,mm,dd] = nextHol.split("-").map(Number);
+    const diff = daysBetween(NOW.key, nextHol);
+    cards.push(`<div class="cd"><div><div class="cd-lbl">Next Holiday · ${dd} ${SHORT[mm-1]}</div><div class="cd-name">${EVENTS[nextHol].find(e=>e[0]==="hol")[2].replace(/\s*\(.*?\)\s*/g,"")}</div></div><div class="cd-num hol">${diff===0?"Today":diff+"d"}</div></div>`);
+  }
+  if (nextMs) {
+    const [,mm,dd] = nextMs.split("-").map(Number);
+    const diff = daysBetween(NOW.key, nextMs);
+    cards.push(`<div class="cd"><div><div class="cd-lbl">Next Milestone · ${dd} ${SHORT[mm-1]}</div><div class="cd-name">${EVENTS[nextMs].find(e=>e[0]==="ms")[2].replace(/^GSoC 2027 — /,"")}</div></div><div class="cd-num ms">${diff}d</div></div>`);
+  }
+  document.getElementById("cdBox").innerHTML = cards.join("");
+}
+
+function render() {
+  document.querySelector(".hero").style.background = SEASON_BG[viewM];
   document.getElementById("mTitle").textContent = `${MONTHS[viewM]} ${viewY}`;
-  document.getElementById("seasonPill").textContent = `${s.name} · IST`;
 
   const prefix = `${viewY}-${pad(viewM + 1)}`;
   const monthKeys = Object.keys(EVENTS).filter(k => k.startsWith(prefix)).sort();
-  document.getElementById("evSummary").textContent = `${monthKeys.length} ${monthKeys.length === 1 ? "event" : "events"}`;
+  document.getElementById("agCount").textContent = `${monthKeys.length} ${monthKeys.length === 1 ? "event" : "events"}`;
 
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
@@ -424,78 +309,48 @@ function render() {
   const days = new Date(viewY, viewM + 1, 0).getDate();
 
   for (let i = 0; i < firstDow; i++) {
-    const empty = document.createElement("div");
-    empty.className = "day empty";
-    grid.appendChild(empty);
+    const e = document.createElement("div"); e.className = "day empty"; grid.appendChild(e);
   }
-
   for (let d = 1; d <= days; d++) {
     const key = `${prefix}-${pad(d)}`;
     const dow = (firstDow + d - 1) % 7;
     const evs = EVENTS[key] || [];
-    const hasHol = evs.some(e => e[0] === "hol");
-    const hasMs  = evs.some(e => e[0] === "ms");
-
+    const t = evs.length ? evs[0][0] : "";
     const cell = document.createElement("div");
-    cell.className = "day"
-      + (dow === 0 ? " sun" : "")
-      + (hasHol && hasMs ? " both" : hasHol ? " hol" : hasMs ? " ms" : "")
-      + (key === NOW.key ? " today" : "")
-      + (key === selKey ? " selected" : "");
-
-    let inner = `<span class="dnum">${d}</span>`;
-    if (evs.length) {
-      const [t, short] = evs[0];
-      inner += `<span class="badge ${t}">${short}</span>`;
-    } else if (key === NOW.key) {
-      inner += `<span class="today-tag">Today</span>`;
-    }
-    cell.innerHTML = inner;
-    cell.title = evs.length ? evs.map(e => e[2]).join(" · ") : key;
+    cell.className = "day" + (dow===0?" sun":"") + (t?" "+t:"") + (key===NOW.key?" today":"") + (key===selKey?" selected":"");
+    let tag = "";
+    if (evs.length) tag = `<span class="tag ${t}">${evs[0][1]}</span>`;
+    else if (key === NOW.key) tag = `<span class="tag td">Today</span>`;
+    cell.innerHTML = `<span class="dnum">${d}</span>${tag}`;
     cell.onclick = () => { selKey = key; render(); };
     grid.appendChild(cell);
   }
 
-  // Render full list of THIS month's holidays & milestones clearly!
-  const list = document.getElementById("evList");
-  const selTag = document.getElementById("selTag");
-  selTag.textContent = `Selected: ${selKey}`;
-
+  const ag = document.getElementById("agList");
   if (!monthKeys.length) {
     const next = Object.keys(EVENTS).sort().find(k => k >= prefix + "-01");
-    list.innerHTML = `<div class="empty-note">Quiet meadow month — no public holiday or milestone.`
-      + (next ? ` Next up: <b>${next}</b> · ${EVENTS[next][0][2]}` : "") + `</div>`;
+    ag.innerHTML = `<div class="quiet">No public holidays or milestones in ${MONTHS[viewM]} ${viewY}.`
+      + (next ? `<br/><br/>Next up: <b>${next}</b><br/>${EVENTS[next][0][2]}` : "") + `</div>`;
     return;
   }
-
-  list.innerHTML = monthKeys.map(k => {
-    const [, mm, dd] = k.split("-");
-    const niceDate = `${Number(dd)} ${SHORT_M[Number(mm) - 1]}`;
-    return EVENTS[k].map(([t, , full]) =>
-      `<div class="ev-row${k === selKey ? " active" : ""}" data-key="${k}">
-        <span class="ev-date ${t}">${niceDate}</span>
-        <span class="ev-label">${full}</span>
-        <span class="ev-kind">${t === "hol" ? "Holiday" : "Milestone"}</span>
+  ag.innerHTML = monthKeys.map(k => {
+    const [,mm,dd] = k.split("-").map(Number);
+    return EVENTS[k].map(([t,,full]) =>
+      `<div class="ev${k===selKey?" active":""}" data-k="${k}">
+        <div class="ev-d ${t}">${dd}<br/>${SHORT[mm-1]}</div>
+        <div><div class="ev-t">${full}</div><div class="ev-k">${t==="hol"?"Public Holiday":"Milestone"}</div></div>
       </div>`
     ).join("");
   }).join("");
-
-  list.querySelectorAll(".ev-row").forEach(row => {
-    row.onclick = () => { selKey = row.getAttribute("data-key"); render(); };
+  ag.querySelectorAll(".ev").forEach(el => {
+    el.onclick = () => { selKey = el.getAttribute("data-k"); render(); };
   });
 }
 
-document.getElementById("prev").onclick = () => {
-  viewM--; if (viewM < 0) { viewM = 11; viewY--; }
-  selKey = `${viewY}-${pad(viewM + 1)}-01`; render();
-};
-document.getElementById("next").onclick = () => {
-  viewM++; if (viewM > 11) { viewM = 0; viewY++; }
-  selKey = `${viewY}-${pad(viewM + 1)}-01`; render();
-};
-document.getElementById("goToday").onclick = () => {
-  viewY = NOW.y; viewM = NOW.m; selKey = NOW.key; render();
-};
+document.getElementById("prev").onclick = () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } selKey = `${viewY}-${pad(viewM+1)}-01`; render(); };
+document.getElementById("next").onclick = () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } selKey = `${viewY}-${pad(viewM+1)}-01`; render(); };
+document.getElementById("goToday").onclick = () => { viewY = NOW.y; viewM = NOW.m; selKey = NOW.key; render(); };
+renderCountdowns();
 render();
 </script>
 </body>
