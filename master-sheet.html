@@ -31,8 +31,8 @@
   .shell {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(38,28,20,0.08);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(38,28,20,0.06);
     overflow: hidden;
   }
   .top {
@@ -74,7 +74,7 @@
     padding: 9px 22px; display: flex; justify-content: space-between; align-items: center;
     background: #f8f3ea; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted);
   }
-  .table-wrap { max-height: 680px; overflow-y: auto; }
+  .table-wrap { max-height: 460px; overflow-y: auto; will-change: scroll-position; }
   table { width: 100%; border-collapse: collapse; }
   thead th {
     position: sticky; top: 0; background: #f3ece0; z-index: 2;
@@ -194,7 +194,7 @@
 <script>
   const SHEET_FILTERS = ['All', 'Striver A2Z', 'Curious Freaks', 'Babbar 450', 'NeetCode', 'NC 150', 'Blind 75', 'Codeforces CP'];
   const KEY = 'notebook_master_sheet_solved_v1';
-  const PAGE_SIZE = 60;
+  const PAGE_SIZE = 25;
   let DATA = [], filtered = [], activeSheet = 'All', page = 1;
   let solved = {};
   try { solved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) {}
