@@ -19,7 +19,7 @@
       radial-gradient(500px 280px at 0% 110%, rgba(108,122,98,0.12), transparent 65%),
       radial-gradient(600px 300px at 20% 0%, rgba(148,104,62,0.10), transparent 70%),
       linear-gradient(135deg, var(--cream) 0%, var(--linen) 58%, #ede0ce 100%);
-    padding: 24px 28px 20px;
+    padding: 20px 24px 18px;
     box-shadow: 0 12px 30px rgba(38,28,20,0.08), inset 0 1px 0 rgba(255,255,255,0.85);
   }
   .inner-border { position: absolute; inset: 8px; border-radius: 14px; border: 1px solid rgba(148,104,62,0.13); pointer-events: none; }
@@ -102,10 +102,10 @@
   const C = 119.4;
   function tick() {
     const now = new Date(), t = now.getTime();
-    document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+    document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
     document.getElementById('today').textContent = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }).format(now) + ' · IST';
-    const hr = parseInt(new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(now), 10);
-    document.getElementById('greet').textContent = (hr < 12 ? 'Good Morning · வணக்கம்' : hr < 17 ? 'Good Afternoon · வணக்கம்' : 'Good Evening · வணக்கம்');
+    const hr = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(now)) % 24;
+    document.getElementById('greet').textContent = (hr >= 5 && hr < 12 ? 'Good Morning · காலை வணக்கம்' : hr >= 12 && hr < 17 ? 'Good Afternoon · மதிய வணக்கம்' : hr >= 17 && hr < 21 ? 'Good Evening · மாலை வணக்கம்' : 'Good Night · இரவு வணக்கம்');
     const start = new Date('2026-12-29T00:00:00+05:30').getTime();
     const cDay = Math.max(1, Math.min(181, Math.floor((t - start) / 86400000) + 1));
     document.getElementById('v-code').textContent = 'D' + cDay;
@@ -125,3 +125,5 @@
 </script>
 </body>
 </html>
+
+
