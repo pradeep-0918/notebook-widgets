@@ -38,8 +38,8 @@
     <div class="label">Focus Timer · 25m Default (All Sessions)</div>
     <select id="block" onchange="onSessionChange()">
       <option value="gate">GATE DA 2027</option>
-      <option value="coding">Coding Lab · 18 Qs</option>
-      <option value="aptitude">Aptitude Lab · 10 Qs</option>
+      <option value="coding">Coding Lab · 5 Qs</option>
+      <option value="aptitude">Aptitude Lab · 20 Qs / sets</option>
       <option value="hub">Learning Hub / Phase 1</option>
       <option value="gsoc">GSoC 2027 PRs</option>
       <option value="radar">Tech Radar & Jobs</option>
@@ -65,8 +65,12 @@
 </div>
 <script>
   const C = 226.2;
-  let total = 25 * 60, left = total, running = false, timer = null;
-  function todayKey() { return new Date().toISOString().slice(0, 10); }
+  let total = 25 * 60, left = total, running = false, timer = null, deadline = 0;
+  function todayKey() {
+    const p = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+    const get = name => p.find(x => x.type === name).value;
+    return get('year')+'-'+get('month')+'-'+get('day');
+  }
   function loadCounts() {
     let data = { total: 0, by: {} };
     try { data = JSON.parse(localStorage.getItem('nb_timer_' + todayKey()) || '{"total":0,"by":{}}'); } catch(e) {}
@@ -95,24 +99,32 @@
     setMin(25, document.querySelector('.btn[data-m="25"]'));
     showCounts();
   }
+  function complete() {
+    if (!running) return;
+    clearInterval(timer); running = false; left = 0; draw();
+    const d = loadCounts(), k = document.getElementById('block').value;
+    d.total = (d.total || 0) + 1; d.by = d.by || {}; d.by[k] = (d.by[k] || 0) + 1;
+    saveCounts(d); showCounts();
+    document.getElementById('toggleBtn').textContent = 'Done ✓';
+  }
+  function tickTimer() {
+    left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000)); draw();
+    if (!left) complete();
+  }
   function toggle() {
-    if (running) { clearInterval(timer); running = false; document.getElementById('toggleBtn').textContent = 'Resume'; }
-    else {
-      running = true; document.getElementById('toggleBtn').textContent = 'Pause';
-      timer = setInterval(() => {
-        if (left > 0) { left--; draw(); }
-        else {
-          clearInterval(timer); running = false;
-          const d = loadCounts(), k = document.getElementById('block').value;
-          d.total = (d.total || 0) + 1; d.by = d.by || {}; d.by[k] = (d.by[k] || 0) + 1;
-          saveCounts(d); showCounts();
-          document.getElementById('toggleBtn').textContent = 'Done ✓';
-        }
-      }, 1000);
+    if (running) {
+      tickTimer();
+      if (running) { clearInterval(timer); running = false; document.getElementById('toggleBtn').textContent = 'Resume'; }
+    } else {
+      if (!left) left = total;
+      deadline = Date.now() + left * 1000;
+      running = true; document.getElementById('toggleBtn').textContent = 'Pause'; draw();
+      timer = setInterval(tickTimer, 200);
     }
   }
   function resetTimer() { clearInterval(timer); running = false; left = total; document.getElementById('toggleBtn').textContent = 'Start'; draw(); }
   showCounts(); draw();
+  setInterval(showCounts, 15000);
 </script>
 </body>
 </html>
