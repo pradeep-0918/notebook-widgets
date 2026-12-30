@@ -222,7 +222,7 @@
 
 <script>
 const EVENTS = {
-  "2026-12-29": [["ms", "Day 1 Kickoff", "Day 001 Kickoff — Coding (18 Qs) & Aptitude 01.1"]],
+  "2026-12-30": [["ms", "Sprint Day 1", "30-day Coding (5 core Qs/day) & Aptitude Sprints Begin"]],
   "2027-01-01": [["hol", "New Year", "New Year's Day (Holiday)"]],
   "2027-01-15": [["hol", "Pongal", "Pongal (TN Public Holiday)"]],
   "2027-01-16": [["hol", "Thiruvalluvar Day", "Thiruvalluvar Day (TN Holiday)"]],
@@ -230,9 +230,10 @@ const EVENTS = {
   "2027-01-18": [["ms", "GSoC Apps Open", "GSoC 2027 — Mentoring Org Applications Open"]],
   "2027-01-22": [["hol", "Thai Poosam", "Thai Poosam (TN Holiday)"]],
   "2027-01-26": [["hol", "Republic Day", "Republic Day (National Holiday)"]],
+  "2027-01-28": [["ms", "Sprint Day 30", "30-day Coding & Aptitude Sprints End"]],
   "2027-02-02": [["ms", "Org Deadline", "GSoC 2027 — Org Application Deadline"]],
   "2027-02-18": [["ms", "Orgs Published", "GSoC 2027 — Accepted Orgs Published!"]],
-  "2027-02-25": [["ms", "Aptitude 59d Done", "Aptitude Pattern Schedule Complete (59/59)"]],
+  "2027-02-25": [["ms", "Optional Review", "Optional aptitude revision milestone"]],
   "2027-03-10": [["hol", "Ramzan", "Ramzan / Eid-ul-Fitr (Holiday)"]],
   "2027-03-15": [["ms", "Proposal Open", "GSoC 2027 — Contributor Proposal Window Opens"]],
   "2027-03-26": [["hol", "Good Friday", "Good Friday (Holiday)"]],
@@ -246,7 +247,6 @@ const EVENTS = {
   "2027-05-17": [["hol", "Bakrid", "Bakrid / Eid-ul-Zuha (Holiday)"]],
   "2027-05-24": [["ms", "GSoC Coding", "GSoC 2027 — Coding Officially Begins!"]],
   "2027-06-15": [["hol", "Muharram", "Muharram (Holiday)"]],
-  "2027-06-27": [["ms", "181d Coding Done", "181-Day Coding Sprint Complete!"]],
   "2027-07-05": [["ms", "Midterm Eval", "GSoC 2027 — Midterm Evaluations (45%)"]],
   "2027-08-15": [["hol", "Independence Day", "Independence Day & Milad-un-Nabi"]],
   "2027-08-16": [["ms", "Final Eval", "GSoC 2027 — Final Evaluations (55%)"]],
@@ -283,11 +283,10 @@ function getISTToday() {
   const d = Number(parts.find(p => p.type === "day").value);
   return { y, m: m - 1, d, key: `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}` };
 }
-const NOW = getISTToday();
-// Default to Jan 2027 when in Dec 2026 so all 2027 holidays show immediately!
-let viewY = NOW.y === 2026 && NOW.m === 11 ? 2027 : NOW.y;
-let viewM = NOW.y === 2026 && NOW.m === 11 ? 0 : NOW.m;
-let selKey = NOW.y === 2026 && NOW.m === 11 ? "2027-01-15" : NOW.key;
+let NOW = getISTToday();
+let viewY = NOW.y;
+let viewM = NOW.m;
+let selKey = NOW.key;
 const pad = n => String(n).padStart(2, "0");
 
 function renderStrip() {
@@ -320,7 +319,7 @@ function daysBetween(k1, k2) {
 function renderCountdowns() {
   const all = Object.keys(EVENTS).sort();
   const nextHol = all.find(k => k >= NOW.key && EVENTS[k].some(e => e[0] === "hol"));
-  const nextMs  = all.find(k => k > NOW.key && EVENTS[k].some(e => e[0] === "ms"));
+  const nextMs  = all.find(k => k >= NOW.key && EVENTS[k].some(e => e[0] === "ms"));
   const cards = [];
   if (nextHol) {
     const [,mm,dd] = nextHol.split("-").map(Number);
@@ -330,7 +329,7 @@ function renderCountdowns() {
   if (nextMs) {
     const [,mm,dd] = nextMs.split("-").map(Number);
     const diff = daysBetween(NOW.key, nextMs);
-    cards.push(`<div class="cd"><div><div class="cd-lbl">Next Milestone · ${dd} ${SHORT[mm-1]}</div><div class="cd-name">${EVENTS[nextMs].find(e=>e[0]==="ms")[2].replace(/^GSoC 2027 — /,"")}</div></div><div class="cd-num ms">${diff}d</div></div>`);
+    cards.push(`<div class="cd"><div><div class="cd-lbl">Next Milestone · ${dd} ${SHORT[mm-1]}</div><div class="cd-name">${EVENTS[nextMs].find(e=>e[0]==="ms")[2].replace(/^GSoC 2027 — /,"")}</div></div><div class="cd-num ms">${diff===0?"Today":diff+"d"}</div></div>`);
   }
   document.getElementById("cdBox").innerHTML = cards.join("");
 }
@@ -390,9 +389,10 @@ function render() {
 
 document.getElementById("prev").onclick = () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } selKey = `${viewY}-${pad(viewM+1)}-01`; render(); };
 document.getElementById("next").onclick = () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } selKey = `${viewY}-${pad(viewM+1)}-01`; render(); };
-document.getElementById("goToday").onclick = () => { viewY = NOW.y; viewM = NOW.m; selKey = NOW.key; render(); };
+document.getElementById("goToday").onclick = () => { NOW = getISTToday(); viewY = NOW.y; viewM = NOW.m; selKey = NOW.key; renderCountdowns(); render(); };
 renderCountdowns();
 render();
+setInterval(() => { const current = getISTToday(); if (current.key !== NOW.key) { NOW = current; renderCountdowns(); render(); } }, 15000);
 </script>
 </body>
 </html>
