@@ -89,11 +89,11 @@
   <div class="rings">
     <div class="metric">
       <div class="ring-box"><svg viewBox="0 0 48 48"><circle class="r-track" cx="24" cy="24" r="19" /><circle class="r-fill" id="r-code" cx="24" cy="24" r="19" stroke="#94683e" stroke-dasharray="119.4" stroke-dashoffset="118" /></svg><div class="r-val" id="v-code">D1</div></div>
-      <div><div class="m-title">181-Day Coding</div><div class="m-sub" id="s-code">Dec 29 → Jun 27</div></div>
+      <div><div class="m-title">30-Day Coding</div><div class="m-sub" id="s-code">Dec 30 → Jan 28</div></div>
     </div>
     <div class="metric">
       <div class="ring-box"><svg viewBox="0 0 48 48"><circle class="r-track" cx="24" cy="24" r="19" /><circle class="r-fill" id="r-apt" cx="24" cy="24" r="19" stroke="#c39a5b" stroke-dasharray="119.4" stroke-dashoffset="117" /></svg><div class="r-val" id="v-apt">D1</div></div>
-      <div><div class="m-title">59-Day Aptitude</div><div class="m-sub" id="s-apt">Dec 29 → Feb 25</div></div>
+      <div><div class="m-title">30-Day Aptitude</div><div class="m-sub" id="s-apt">Dec 30 → Jan 28</div></div>
     </div>
     <div class="metric">
       <div class="ring-box"><svg viewBox="0 0 48 48"><circle class="r-track" cx="24" cy="24" r="19" /><circle class="r-fill" id="r-gsoc" cx="24" cy="24" r="19" stroke="#6c7a62" stroke-dasharray="119.4" stroke-dashoffset="30" /></svg><div class="r-val" id="v-gsoc">--d</div></div>
@@ -134,15 +134,14 @@
     const yearPct = ((istNow - yStart) / (yEnd - yStart)) * 100;
     setBar('day', dayPct); setBar('week', weekPct); setBar('month', monthPct); setBar('year', yearPct);
 
-    const start = new Date('2026-12-29T00:00:00+05:30').getTime();
-    const cDay = Math.max(1, Math.min(181, Math.floor((t - start) / 86400000) + 1));
-    document.getElementById('v-code').textContent = 'D' + cDay;
-    document.getElementById('s-code').textContent = 'Day ' + cDay + ' of 181';
-    document.getElementById('r-code').style.strokeDashoffset = (C * (1 - cDay / 181)).toFixed(1);
-    const aDay = Math.max(1, Math.min(59, Math.floor((t - start) / 86400000) + 1));
-    document.getElementById('v-apt').textContent = 'D' + aDay;
-    document.getElementById('s-apt').textContent = 'Day ' + aDay + ' of 59';
-    document.getElementById('r-apt').style.strokeDashoffset = (C * (1 - aDay / 59)).toFixed(1);
+    const start = new Date('2026-12-30T00:00:00+05:30').getTime();
+    const day = Math.floor((t - start) / 86400000) + 1;
+    const sprintDay = Math.max(0, Math.min(30, day));
+    for (const id of ['code', 'apt']) {
+      document.getElementById('v-' + id).textContent = day < 1 ? '—' : day > 30 ? '30d' : 'D' + day;
+      document.getElementById('s-' + id).textContent = day < 1 ? 'Starts Dec 30' : day > 30 ? 'Sprint window ended' : 'Day ' + day + ' of 30';
+      document.getElementById('r-' + id).style.strokeDashoffset = (C * (1 - sprintDay / 30)).toFixed(1);
+    }
     const gsocDate = new Date('2027-02-18T18:00:00Z').getTime();
     const left = Math.max(0, Math.ceil((gsocDate - t) / 86400000));
     const totalWindow = Math.max(1, Math.ceil((gsocDate - start) / 86400000));
