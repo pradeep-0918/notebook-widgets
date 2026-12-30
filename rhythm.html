@@ -26,10 +26,18 @@
   <div class="foot"><div class="fill" id="fill"></div></div>
 </div>
 <script>
-  const habits = ["Deep Study (90m)","Coding Sprint (18 Qs)","Aptitude Drill (10 Qs)","Build / Open Source","Language Practice (25m)","Strategy / Reading (30m)"];
-  const key = 'nb_rhythm_' + new Date().toISOString().slice(0,10);
-  let state = []; try { state = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
-  if (state.length !== habits.length) state = habits.map(() => false);
+  const habits = ["Deep Study (90m)","Coding Sprint (5 Qs)","Aptitude Sprint (20 Qs / sets)","Build / Open Source","Language Practice (25m)","Strategy / Reading (30m)"];
+  function dateKey() {
+    const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+    const get = name => parts.find(p => p.type === name).value;
+    return 'nb_rhythm_' + get('year') + '-' + get('month') + '-' + get('day');
+  }
+  let key = dateKey();
+  function loadState() {
+    let saved = []; try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+    return Array.isArray(saved) && saved.length === habits.length ? saved : habits.map(() => false);
+  }
+  let state = loadState();
   function render() {
     const list = document.getElementById('list'); list.innerHTML = ''; let done = 0;
     habits.forEach((h, i) => {
@@ -44,6 +52,7 @@
     document.getElementById('fill').style.width = ((done / habits.length) * 100) + '%';
   }
   render();
+  setInterval(() => { const current = dateKey(); if (current !== key) { key = current; state = loadState(); render(); } }, 15000);
 </script>
 </body>
 </html>
